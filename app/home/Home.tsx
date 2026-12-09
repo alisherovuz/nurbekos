@@ -4,23 +4,25 @@ import {useEffect, useRef, useState} from 'react';
 import {track} from '../desktop/track';
 import {awards, links, stats, story, storyButtons, storyPhotos, topics, work} from './content';
 
-function Counter({to, prefix, suffix, decimals, run}: {to: number; prefix: string; suffix: string; decimals: number; run: boolean}) {
-  const [k, setK] = useState(0);
+function Counter({to, prefix, suffix, decimals, run, delay}: {to: number; prefix: string; suffix: string; decimals: number; run: boolean; delay: number}) {
+  // k = 1 on the server, so Google and link previews see the real number, not 0.
+  const [k, setK] = useState(1);
+  const reduce = () => !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  useEffect(() => { if (!reduce()) setK(0); }, []);
   useEffect(() => {
-    if (!run) return;
-    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) { setK(1); return; }
-    const t0 = performance.now();
+    if (!run || reduce()) { if (run) setK(1); return; }
     let id = 0;
+    const start = performance.now() + delay;
     const tick = (now: number) => {
-      const x = Math.min(1, (now - t0) / 1600);
-      setK(1 - Math.pow(1 - x, 3));
+      const x = Math.max(0, Math.min(1, (now - start) / 1800));
+      setK(1 - Math.pow(1 - x, 4));
       if (x < 1) id = requestAnimationFrame(tick);
     };
     id = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(id);
-  }, [run]);
+  }, [run, delay]);
   const value = k >= 1 ? String(to) : (to * k).toFixed(decimals);
-  return <>{prefix}{value}{suffix}</>;
+  return <span className={k >= 1 ? 'nb-n-done' : ''}>{prefix}{value}{suffix}</span>;
 }
 
 function Stats() {
@@ -30,15 +32,15 @@ function Stats() {
     const el = ref.current;
     if (!el) return;
     if (typeof IntersectionObserver === 'undefined') { setRun(true); return; }
-    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { setRun(true); io.disconnect(); } }, {threshold: 0.4});
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { setRun(true); io.disconnect(); } }, {threshold: 0.3});
     io.observe(el);
     return () => io.disconnect();
   }, []);
   return (
     <div ref={ref} className="nb-stats nb-up nb-d4">
-      {stats.map(s => (
+      {stats.map((s, i) => (
         <div key={s.label} className="nb-stat">
-          <div className="nb-stat-n"><Counter {...s} run={run}/></div>
+          <div className="nb-stat-n"><Counter {...s} run={run} delay={i * 220}/></div>
           <div className="nb-stat-l">{s.label}</div>
         </div>
       ))}
@@ -55,40 +57,49 @@ const Icon = {
 
 function About() {
   const [step, setStep] = useState(0);
-  const done = step >= story.length;
-  const next = () => {
-    const to = done ? 0 : step + 1;
+  const [dir, setDir] = useState(1);
+  const last = story.length + 1; // 0 = intro, 1..n = chapters, n+1 = photos
+  const go = (to: number) => {
+    setDir(to > step ? 1 : -1);
     setStep(to);
     track('click', {path: '/', target: `story:${to}`});
-    if (to === 0) document.getElementById('about')?.scrollIntoView({behavior: 'smooth'});
   };
+  const next = () => go(step >= last ? 0 : step + 1);
+  const chapter = step >= 1 && step <= story.length ? story[step - 1] : null;
   return (
     <section id="about" className="nb-wrap nb-section">
       <div className="nb-about">
         <img className="nb-zoom nb-about-photo" src="/media/site/about-stage.webp" alt="Nurbek speaking on stage" loading="lazy"/>
         <div className="nb-about-text">
           <p className="nb-eyebrow">About me</p>
-          <blockquote className="nb-quote">“Amazing. There's no way this small thing can actually work.”</blockquote>
-          <p className="nb-lead">That's what I thought as a kid, watching my grandpa put things back together. Since then I've taken apart radios, printers and one very unlucky DVD player. Now I build products for students in Central Asia instead. Still early, still a lot to fix, but it's a good feeling.</p>
-          {story.slice(0, step).map(c => (
-            <div key={c.label} className="nb-chapter nb-up">
-              <span className="nb-chapter-l">{c.label}</span>
-              <p>{c.text}</p>
-            </div>
-          ))}
+          <div key={step} className={dir > 0 ? 'nb-slide-r' : 'nb-slide-l'} aria-live="polite">
+            {step === 0 && (
+              <>
+                <blockquote className="nb-quote">“Amazing. There's no way this small thing can actually work.”</blockquote>
+                <p className="nb-lead">That's what I thought as a kid, watching my grandpa put things back together. Since then I've taken apart radios, printers and one very unlucky DVD player. Now I build products for students in Central Asia instead. Still early, still a lot to fix, but it's a good feeling.</p>
+              </>
+            )}
+            {chapter && (
+              <div className="nb-chapter">
+                <span className="nb-chapter-l">{chapter.label}</span>
+                <p>{chapter.text}</p>
+              </div>
+            )}
+            {step === last && (
+              <div className="nb-photos">
+                {storyPhotos.map(p => <img key={p.src} src={p.src} alt={p.alt} loading="lazy"/>)}
+              </div>
+            )}
+          </div>
           <div className="nb-story-nav">
+            {step > 0 && <button type="button" className="nb-btn-round" aria-label="Back" onClick={() => go(step - 1)}>←</button>}
             <button type="button" className="nb-btn-dark" onClick={next}>{storyButtons[step]}</button>
-            <span className="nb-dots" aria-label={`${step} of ${story.length} chapters read`}>
-              {story.map((c, j) => <span key={c.label} className={j < step ? 'on' : ''}/>)}
+            <span className="nb-dots" aria-label={`Part ${step + 1} of ${last + 1}`}>
+              {Array.from({length: last + 1}, (_, j) => <span key={j} className={j === step ? 'on' : ''}/>)}
             </span>
           </div>
         </div>
       </div>
-      {done && (
-        <div className="nb-photos nb-up">
-          {storyPhotos.map(src => <img key={src} className="nb-zoom" src={src} alt="" loading="lazy"/>)}
-        </div>
-      )}
     </section>
   );
 }
@@ -114,7 +125,7 @@ function WorkSection() {
             const body = (
               <>
                 <div className="nb-card-head">
-                  <img src={w.logo} alt="" loading="lazy"/>
+                  <img src={w.logo} alt={`${w.name} logo`} loading="lazy"/>
                   <div>
                     <h3>{w.name}</h3>
                     <p>{w.role} · {w.when}</p>
@@ -155,7 +166,7 @@ function Awards() {
     return () => window.removeEventListener('keydown', onKey);
   }, [cur, n]);
   return (
-    <section id="awards" className="nb-wrap-narrow nb-section">
+    <section id="awards" className="nb-wrap nb-section">
       <h2 className="nb-h2 nb-center" style={{marginBottom: 32}}>Awards &amp; recognition</h2>
       <div className="nb-awards">
         {awards.map((a, k) => (
@@ -163,8 +174,8 @@ function Awards() {
             {Icon.medal}
             <div className="nb-award-t"><b>{a.name}</b><span>{a.note}, {a.year}</span></div>
             {a.photos.length > 0 && (
-              <button type="button" className="nb-more" onClick={() => { setOpen(k); setI(0); track('click', {path: '/', target: `award:${a.name}`}); }}>
-                <img src={a.photos[0]} alt="" loading="lazy"/>See more
+              <button type="button" className="nb-more" aria-label={`See photos: ${a.name}`} onClick={() => { setOpen(k); setI(0); track('click', {path: '/', target: `award:${a.name}`}); }}>
+                <img src={a.photos[0]} alt="" loading="lazy"/><span className="nb-more-t">See more</span>
               </button>
             )}
           </div>
@@ -215,7 +226,7 @@ function Contact() {
       <div className="nb-wrap nb-section nb-contact">
         <div className="nb-contact-l">
           <p className="nb-eyebrow" style={{color: '#9a9a95'}}>Contact</p>
-          <h2 className="nb-h-big">Got an idea? Let's talk.</h2>
+          <h2 className="nb-h-big">Got an idea? <span className="nb-nowrap">Let's talk.</span></h2>
           <p className="nb-contact-sub">Drop me a message here and it lands straight in my Telegram. Or skip the form:</p>
           <div className="nb-contact-links">
             <a href={links.telegram} target="_blank" rel="noopener">Telegram · @uzalisherov →</a>
@@ -262,9 +273,9 @@ export default function Home() {
         <div className="nb-wrap nb-nav-in">
           <a href="#top" className="nb-logo">Nurbek Alisherov</a>
           <div className="nb-nav-links">
-            <a href="#about">About</a>
-            <a href="#work">Work</a>
-            <a href="#awards">Awards</a>
+            <a href="#about" className="nb-hide-sm">About</a>
+            <a href="#work" className="nb-hide-sm">Work</a>
+            <a href="#awards" className="nb-hide-sm">Awards</a>
             <a href="#contact">Contact</a>
             <a href={links.cv} className="nb-resume" onClick={() => track('click', {path: '/', target: 'nav:cv'})}>Resume</a>
           </div>
