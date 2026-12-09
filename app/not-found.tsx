@@ -1,24 +1,19 @@
 import Link from 'next/link';
+import './home/home.css';
 
-export const metadata = {title: 'Page not found · nurbekOS'};
+export const metadata = {title: 'Page not found · Nurbek Alisherov'};
 
 export default function NotFound() {
   return (
-    <main className="desktop not-found-desktop">
-      <section className="xp-window is-active not-found-window" role="alertdialog" aria-labelledby="nf-title">
-        <div className="xp-titlebar"><span className="title-left">nurbekOS</span></div>
-        <div className="not-found-body">
-          <div className="not-found-icon" aria-hidden="true">!</div>
-          <div>
-            <h1 id="nf-title">Windows cannot find this page.</h1>
-            <p>The file or folder you’re looking for doesn’t exist on nurbekOS. Check the address and try again.</p>
-            <div className="not-found-actions">
-              <Link className="xp-button primary" href="/">Go to desktop</Link>
-              <Link className="xp-button" href="/projects">Browse projects</Link>
-            </div>
-          </div>
+    <div className="nb-home">
+      <main className="nb-hero" style={{minHeight: '100vh', display: 'flex', alignItems: 'center'}}>
+        <div className="nb-hero-in">
+          <p className="nb-eyebrow">404</p>
+          <h1>This page doesn't exist.</h1>
+          <p className="nb-tag">Maybe it moved, maybe it never was. Everything I do is on the home page.</p>
+          <Link href="/" className="nb-btn-dark" style={{display: 'inline-flex', alignItems: 'center', color: '#fff'}}>Go home →</Link>
         </div>
-      </section>
-    </main>
+      </main>
+    </div>
   );
 }

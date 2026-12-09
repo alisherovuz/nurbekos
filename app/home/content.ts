@@ -3,10 +3,9 @@
 const M = '/media/site';
 
 export const stats = [
-  {to: 3, prefix: '', suffix: 'M+', decimals: 1, label: 'people played Archa in its first 8 days'},
+  {to: 4, prefix: '', suffix: 'M+', decimals: 1, label: 'people played Archa. Sold it after 10 days'},
   {to: 300, prefix: '', suffix: 'K+', decimals: 0, label: 'students use EduGrants across Central Asia'},
   {to: 1, prefix: '$', suffix: 'M+', decimals: 1, label: 'in scholarships won through MentorGo'},
-  {to: 10, prefix: '', suffix: '+', decimals: 0, label: 'hackathons won'},
 ];
 
 export const story = [
@@ -17,9 +16,14 @@ export const story = [
   {label: 'Now', text: 'I study at British Management University and build with my team from a garage. Not a real garage, a house in a regular mahalla, with a little shop inside where there’s no seller: you pay by card and take what you need. What I want next is simple: bring international mentors, investors and founders closer to students here, so their ideas turn into products that fix local problems.'},
 ];
 
-export const storyButtons = ['How it started →', 'Then? →', 'And then? →', 'Then what? →', 'And now? →', 'Back to the short version ↑'];
+export const storyButtons = ['How it started →', 'Then? →', 'And then? →', 'Then what? →', 'And now? →', 'Photos →', 'Back to the start ↺'];
 
-export const storyPhotos = [`${M}/about-nis-talk.webp`, `${M}/about-mentoring.webp`, `${M}/about-expo.webp`, `${M}/about-team.webp`];
+export const storyPhotos = [
+  {src: `${M}/about-nis-talk.webp`, alt: 'Giving a talk at a school'},
+  {src: `${M}/about-mentoring.webp`, alt: 'Mentoring students'},
+  {src: `${M}/about-expo.webp`, alt: 'Showing a project at an expo'},
+  {src: `${M}/about-team.webp`, alt: 'With the team'},
+];
 
 export type Work = {kind: 'started' | 'teams'; name: string; role: string; when: string; logo: string; text: string; stat: string; url?: string};
 
@@ -27,7 +31,7 @@ export const work: Work[] = [
   {kind: 'started', name: 'EduGrants', role: 'Founder & CEO', when: '2023 – now', logo: `${M}/edugrants.png`, url: 'https://edugrants.uz', text: 'Scholarships, explained in our own language. One of the biggest education initiatives in Central Asia now.', stat: 'Started as one Telegram channel'},
   {kind: 'started', name: 'Empira', role: 'Co-Founder & CEO', when: '2026 – now', logo: `${M}/empira.png`, url: 'https://empira.uz', text: 'An AI lab for schools: textbook pages turn into 3D experiments, with a tutor that speaks Uzbek. Built in 72 hours at a hackathon. A few teachers already pay for it.', stat: 'Startup Garage resident'},
   {kind: 'started', name: 'MentorGo', role: 'Co-Founder & CTO', when: '2024 – now', logo: `${M}/mentorgo.png`, url: 'https://mentorgo.uz', text: 'Students meet mentors who already studied abroad. Just turned 2. The first piece of a social network for study abroad.', stat: '3,000+ users · 57 mentors'},
-  {kind: 'started', name: 'Archa', role: 'Creator', when: 'Dec 2026', logo: `${M}/archa.svg`, url: 'https://www.archa.site', text: 'A small New Year game. Friends guess your answers, whoever knows you best ends up at the top of your tree. The server went down tens of times the first night.', stat: '0 so‘m spent on ads'},
+  {kind: 'started', name: 'Archa', role: 'Creator', when: 'Nov – Dec 2026', logo: `${M}/archa.svg`, url: 'https://www.archa.site', text: 'A small New Year game: friends guess your answers, and whoever knows you best ends up at the top of your tree. The server went down tens of times the first night. Sold it after 10 days.', stat: '4M+ players · 0 so‘m spent on ads'},
   {kind: 'teams', name: 'Atlon.uz', role: 'CTO', when: '2026 – now', logo: `${M}/atlon.png`, url: 'https://atlon.uz', text: 'Young people lead real projects in their own cities. I run the tech side.', stat: '500+ participants · 12 cities'},
   {kind: 'teams', name: 'Digital Generation Uzbekistan', role: 'AI Mentor', when: '2024 – now', logo: `${M}/digital-generation.png`, url: 'https://digitalgeneration.uz', text: 'I teach AI and no-code at national camps, including for students with disabilities and from smaller regions.', stat: '350+ students · 4 national camps'},
   {kind: 'started', name: 'Lumora', role: 'Co-Founder & Media Director', when: '2025', logo: `${M}/lumora.png`, text: 'A national IT case competition. Student teams get real company cases and defend working solutions.', stat: '15 competitions · 1,000+ students'},
