@@ -114,7 +114,7 @@ function WorkSection() {
     <section id="work" className="nb-band">
       <div className="nb-wrap nb-section">
         <h2 className="nb-h2 nb-center">Work</h2>
-        <p className="nb-sub nb-center">Things I started, and teams I've been lucky to build with.</p>
+        <p className="nb-sub nb-center">Stuff I started, and teams I joined.</p>
         <div className="nb-tabs" role="tablist">
           {tabs.map(([id, label]) => (
             <button key={id} type="button" role="tab" aria-selected={tab === id} className={tab === id ? 'on' : ''} onClick={() => setTab(id)}>{label}</button>
@@ -167,7 +167,7 @@ function Awards() {
   }, [cur, n]);
   return (
     <section id="awards" className="nb-wrap nb-section">
-      <h2 className="nb-h2 nb-center" style={{marginBottom: 32}}>Awards &amp; recognition</h2>
+      <h2 className="nb-h2 nb-center" style={{marginBottom: 32}}>Awards</h2>
       <div className="nb-awards">
         {awards.map((a, k) => (
           <div key={a.name} className="nb-award">
@@ -226,8 +226,8 @@ function Contact() {
       <div className="nb-wrap nb-section nb-contact">
         <div className="nb-contact-l">
           <p className="nb-eyebrow" style={{color: '#9a9a95'}}>Contact</p>
-          <h2 className="nb-h-big">Got an idea? <span className="nb-nowrap">Let's talk.</span></h2>
-          <p className="nb-contact-sub">Drop me a message here and it lands straight in my Telegram. Or skip the form:</p>
+          <h2 className="nb-h-big">Wanna build <span className="nb-nowrap">something?</span></h2>
+          <p className="nb-contact-sub">Write here and it goes straight to my Telegram. Or just text me:</p>
           <div className="nb-contact-links">
             <a href={links.telegram} target="_blank" rel="noopener">Telegram · @uzalisherov →</a>
             <a href={links.linkedin} target="_blank" rel="noopener">LinkedIn · in/uzalisherov →</a>
@@ -237,8 +237,8 @@ function Contact() {
         <div className="nb-form-box">
           {state === 'sent' ? (
             <div className="nb-sent nb-up">
-              <div className="nb-sent-t">Got it, thank you!</div>
-              <p>Your message is in my Telegram now. I'll get back to you soon ;)</p>
+              <div className="nb-sent-t">Got it!</div>
+              <p>It's in my Telegram already. I'll reply soon ;)</p>
               <button type="button" className="nb-btn-ghost" onClick={() => setState('idle')}>Send another</button>
             </div>
           ) : (
@@ -285,9 +285,8 @@ export default function Home() {
       <header id="top" className="nb-hero">
         <div className="nb-hero-in">
           <div className="nb-up"><img className="nb-float nb-avatar" src="/profile/nurbek-alisherov.jpg" alt="Nurbek Alisherov"/></div>
-          <span className="nb-pill nb-up nb-d1"><span className="nb-dot"/>Building Empira in Tashkent right now</span>
           <h1 className="nb-up nb-d2">Nurbek Alisherov</h1>
-          <p className="nb-tag nb-up nb-d3">I build things for young people in Central Asia. Sometimes they break at 3 a.m. Then I fix them ;)</p>
+          <p className="nb-tag nb-up nb-d3">I build stuff for students in Central Asia. Sometimes it blows up, sometimes it breaks. Usually both ;)</p>
           <div className="nb-icons nb-up nb-d4">
             <a href={links.telegram} aria-label="Telegram" target="_blank" rel="noopener">{Icon.telegram}</a>
             <a href={links.linkedin} aria-label="LinkedIn" target="_blank" rel="noopener">{Icon.linkedin}</a>
