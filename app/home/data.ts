@@ -40,7 +40,6 @@ export const ui = {
     '18 yoshdaman, Namangandanman. Odamlar o‘zi topib, do‘stlariga ulashadigan narsalar quraman: yangi yil o‘yini, grantlar platformasi, maktablar uchun AI laboratoriya. Toshkentdagi British Management University’da AI va tadbirkorlikni o‘qiyman.'),
   storyTitle: t('How it started', 'Qanday boshlangan'),
   storySub: t('Four moments, in my own words.', 'To‘rt lahza, o‘z so‘zlarim bilan.'),
-  introCaption: t('My mentor desk at a Digital Generation camp.', 'Digital Generation lageridagi mentor stolim.'),
   workTitle: t('Things I built', 'Men qurgan narsalar'),
   workSub: t('Every number links to its proof. Click one.', 'Har bir raqam o‘z isbotiga olib boradi. Bosib ko‘ring.'),
   visit: t('Open', 'Ochish'),

@@ -268,8 +268,7 @@ function Intro({lang}: {lang: Lang}) {
           <p className="ns-lead">{tr(ui.introLead, lang)}</p>
         </div>
         <figure className="ns-intro-photo">
-          <img src="/media/site/about-mentoring.webp" alt={lang === 'en' ? 'Nurbek at a desk with a monitor and a laptop, wearing a mentor badge' : 'Nurbek monitor va noutbuk yonidagi stolda, mentor nishoni bilan'} loading="lazy"/>
-          <figcaption className="ns-hand">{tr(ui.introCaption, lang)}</figcaption>
+          <img src="/media/site/about-stage.webp" alt={lang === 'en' ? 'Nurbek on stage' : 'Nurbek sahnada'} loading="lazy"/>
         </figure>
       </div>
       <Story lang={lang}/>
