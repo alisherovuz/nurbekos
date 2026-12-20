@@ -2,7 +2,7 @@
 
 import {useEffect, useMemo, useRef, useState} from 'react';
 import {track} from '../desktop/track';
-import {asks, collection, featured, itemArt, moments, person, speakingTopics, story, talks, tr, ui, type Icon, type Item, type Kind, type Lang} from './data';
+import {asks, collection, featured, itemArt, moments, person, story, tr, ui, type Icon, type Item, type Kind, type Lang} from './data';
 
 /* Icons: one authored set, 1.75 stroke. */
 const Arrow = ({d = 'ne'}: {d?: 'ne' | 'down' | 'up' | 'right' | 'left'}) => {
@@ -33,8 +33,8 @@ function useScrolled(px: number) {
   return on;
 }
 
-// Drawn icons, one stroke weight, for items without a logo and for speaking topics.
-type Glyph = Icon | 'cpu' | 'pin';
+// Drawn icons, one stroke weight, for items without a logo.
+type Glyph = Icon;
 const GLYPHS: Record<Glyph, React.ReactNode> = {
   trophy: <><path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M8 6H5.5a2.5 2.5 0 0 0 2.6 3.6M16 6h2.5a2.5 2.5 0 0 1-2.6 3.6"/><path d="M12 13v4M8.5 20h7M10 17h4"/></>,
   bolt: <path d="M13.5 3 5 13.5h6.2L10.5 21 19 10.5h-6.2z"/>,
@@ -44,8 +44,6 @@ const GLYPHS: Record<Glyph, React.ReactNode> = {
   medal: <><circle cx="12" cy="15" r="5"/><path d="M8.6 11.3 6 3.5h4l2 5 2-5h4l-2.6 7.8M12 13v4"/></>,
   rocket: <><path d="M12 3c3 2.2 4.6 5.4 4.6 9.2L15 16H9l-1.6-3.8C7.4 8.4 9 5.2 12 3z"/><circle cx="12" cy="10" r="1.6"/><path d="M9 16l-1.8 4 3-1.2M15 16l1.8 4-3-1.2"/></>,
   chat: <path d="M4.5 5h15v10.5H10L5.5 19.5v-4h-1z"/>,
-  cpu: <><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3.5V7M14 3.5V7M10 17v3.5M14 17v3.5M3.5 10H7M3.5 14H7M17 10h3.5M17 14h3.5"/></>,
-  pin: <><path d="M12 21s-6.5-5.8-6.5-10.6a6.5 6.5 0 0 1 13 0C18.5 15.2 12 21 12 21z"/><circle cx="12" cy="10.3" r="2.3"/></>,
 };
 function Glyph({name}: {name: Glyph}) {
   return <svg className="ns-glyph" viewBox="0 0 24 24" aria-hidden="true">{GLYPHS[name]}</svg>;
@@ -73,7 +71,6 @@ function Nav({lang}: {lang: Lang}) {
         <a href="#work" className="ns-hide-sm">{tr(ui.navWork, lang)}</a>
         <a href="#everything" className="ns-hide-sm">{tr(ui.navCollection, lang)}</a>
         <a href="#moments" className="ns-hide-md">{tr(ui.navMoments, lang)}</a>
-        <a href="#speaking" className="ns-hide-md">{tr(ui.navSpeaking, lang)}</a>
         <a href="#ask" className="ns-hide-sm">{tr(ui.navTalk, lang)}</a>
         <a href={other.href} hrefLang={lang === 'en' ? 'uz' : 'en'} className="ns-lang" aria-label={other.label}>{other.short}</a>
         <a href="/cv" className="ns-cv" onClick={() => track('click', {path: '/', target: 'nav:cv'})}>{tr(ui.cv, lang)}</a>
@@ -320,7 +317,7 @@ function Lightbox({photos, title, start, onClose}: {photos: string[]; title: str
 function Everything({lang}: {lang: Lang}) {
   const [kind, setKind] = useState<'all' | Kind>('all');
   const [lb, setLb] = useState<Item | null>(null);
-  const kinds: ('all' | Kind)[] = ['all', 'started', 'teams', 'community', 'awards'];
+  const kinds: ('all' | Kind)[] = ['all', 'teams', 'community', 'awards'];
   const years = useMemo(() => {
     const list = collection.filter(c => kind === 'all' || c.kind === kind).sort((a, b) => b.year - a.year);
     const by = new Map<number, Item[]>();
@@ -399,42 +396,6 @@ function Moments({lang}: {lang: Lang}) {
         </ul>
       </div>
       {open !== null && <Lightbox photos={moments.map(m => m.src)} title={tr(moments[open].caption, lang)} start={open} onClose={() => setOpen(null)}/>}
-    </section>
-  );
-}
-
-const TOPIC_GLYPHS: Glyph[] = ['rocket', 'cpu', 'pin', 'bolt'];
-
-function Speaking({lang}: {lang: Lang}) {
-  return (
-    <section id="speaking" className="ns-paper ns-sec ns-sec-top0">
-      <div className="ns-wrap">
-        <div className="ns-head">
-          <h2 className="ns-h2">{tr(ui.speakingTitle, lang)}</h2>
-          <p className="ns-sub">{tr(ui.speakingSub, lang)}</p>
-        </div>
-        <div className="ns-speak">
-          <ul className="ns-talks">
-            {talks.map(x => (
-              <li key={x.name.en}>
-                <span className={`ns-talk-pic${x.img ? '' : ' is-logo'}`}><img src={x.img || x.logo} alt="" loading="lazy"/></span>
-                <span className="ns-talk-text">
-                  <span className="ns-talk-when">{x.when}</span>
-                  <b>{tr(x.name, lang)}</b>
-                  <span className="ns-talk-where">{tr(x.where, lang)}</span>
-                </span>
-              </li>
-            ))}
-          </ul>
-          <div className="ns-speak-side">
-            <h3 className="ns-h3">{tr(ui.topicsTitle, lang)}</h3>
-            <ul className="ns-topics">
-              {speakingTopics.map((s, i) => <li key={s.en}><span className="ns-tile is-red"><Glyph name={TOPIC_GLYPHS[i % 4]}/></span><span>{tr(s, lang)}</span></li>)}
-            </ul>
-            <a className="ns-btn-wire" href="#ask" onClick={() => track('click', {path: '/', target: 'speak:invite'})}>{lang === 'en' ? 'Invite me to speak' : 'Chiqishga taklif qilish'} <Arrow d="down"/></a>
-          </div>
-        </div>
-      </div>
     </section>
   );
 }
@@ -527,7 +488,6 @@ export default function Site({lang}: {lang: Lang}) {
         <Work lang={lang}/>
         <Everything lang={lang}/>
         <Moments lang={lang}/>
-        <Speaking lang={lang}/>
         <Ask lang={lang}/>
       </main>
     </div>

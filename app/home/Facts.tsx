@@ -1,4 +1,4 @@
-// The fact sheet: each number, what it means, and the links that prove it. Used by /press and /for/<program>.
+// The fact sheet: each number, what it means, and the links that prove it. Used by /for/<program>.
 import {collection, featured} from './data';
 import {TrackedLink} from './Inner';
 

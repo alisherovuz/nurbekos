@@ -1,23 +1,12 @@
 'use client';
-// Small client pieces shared by /press, /for/<program> and /resume.
+// Small client pieces shared by /for/<program> and /resume.
 import {useEffect, useState} from 'react';
 import {track} from '../desktop/track';
 
-/** Records one page view, so opens of /for/<program> and /press show up in the admin. */
+/** Records one page view, so opens of /for/<program> show up in the admin. */
 export function TrackView({path}: {path: string}) {
   useEffect(() => { track('view', {path, ref: document.referrer || undefined}); }, [path]);
   return null;
-}
-
-export function CopyButton({text, label = 'Copy', done = 'Copied', id}: {text: string; label?: string; done?: string; id: string}) {
-  const [ok, setOk] = useState(false);
-  return (
-    <button type="button" className="ns-copy" onClick={async () => {
-      try { await navigator.clipboard.writeText(text); setOk(true); setTimeout(() => setOk(false), 1800); track('click', {path: '/press', target: `copy:${id}`}); } catch { /* clipboard blocked: the text is on the page to select */ }
-    }}>
-      <span aria-live="polite">{ok ? done : label}</span>
-    </button>
-  );
 }
 
 export function TrackedLink({href, path, target, className, children, external}: {href: string; path: string; target: string; className?: string; children: React.ReactNode; external?: boolean}) {

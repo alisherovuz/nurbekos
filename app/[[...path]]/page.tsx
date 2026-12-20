@@ -9,7 +9,7 @@ type Props = {params: Promise<{path?: string[]}>};
 // Old nurbekOS links still shared around: send them to the matching section.
 const OLD_PATHS: Record<string, string> = {
   projects: '/#work', experience: '/#everything', achievements: '/#everything', awards: '/#everything', about: '/#about', contact: '/#ask',
-  pictures: '/#moments', documents: '/cv', archive: '/#everything', games: '/', welcome: '/',
+  pictures: '/#moments', documents: '/cv', archive: '/#everything', games: '/', welcome: '/', press: '/', speaking: '/',
 };
 
 const META: Record<Lang, {title: string; description: string; tagline: string}> = {

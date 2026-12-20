@@ -1,5 +1,5 @@
-// alisherov.com: the one source of truth. The home page (EN + UZ), the /for/<program> pages,
-// the press kit and the CV at /resume all read from this file. Edit here and redeploy.
+// alisherov.com: the one source of truth. The home page (EN + UZ), the /for/<program> pages
+// and the CV at /resume all read from this file. Edit here and redeploy.
 // Every number carries receipts: links a stranger can open to check it.
 
 export type Lang = 'en' | 'uz';
@@ -28,7 +28,6 @@ export const ui = {
   navWork: t('Work', 'Loyihalar'),
   navCollection: t('Everything', 'Hammasi'),
   navMoments: t('Moments', 'Lahzalar'),
-  navSpeaking: t('Speaking', 'Chiqishlar'),
   navTalk: t('Let’s talk', 'Gaplashamiz'),
   cv: t('CV', 'CV'),
   heroA: t('It started with one missing wire.', 'Hammasi bitta uzilgan simdan boshlangan.'),
@@ -37,10 +36,8 @@ export const ui = {
   heroFollow: t('follow the wire', 'simga ergashing'),
   introTitle: t('Hi, I’m Nurbek.', 'Salom, men Nurbek.'),
   introLead: t(
-    'I build products people find on their own. Archa reached 6 million players in 10 days without a single so‘m spent on ads. EduGrants grew from one Telegram channel to 300,000+ students. I’m 18, from Namangan, and I study at British Management University in Tashkent.',
-    'Odamlar o‘zi topib keladigan mahsulotlar quraman. Archa’ni reklamaga bir so‘m ham sarflamasdan 10 kunda 6 million kishi o‘ynadi. EduGrants bitta Telegram kanaldan 300 000+ talabaga yetdi. 18 yoshdaman, Namangandanman, Toshkentdagi British Management University’da o‘qiyman.'),
-  storyOpen: t('Read how it started', 'Qanday boshlanganini o‘qish'),
-  storyClose: t('Close the story', 'Hikoyani yopish'),
+    'I’m 18 and from Namangan. I build things people find on their own and pass to their friends: a New Year game, a scholarship platform, an AI lab for schools. I study AI and entrepreneurship at British Management University in Tashkent.',
+    '18 yoshdaman, Namangandanman. Odamlar o‘zi topib, do‘stlariga ulashadigan narsalar quraman: yangi yil o‘yini, grantlar platformasi, maktablar uchun AI laboratoriya. Toshkentdagi British Management University’da AI va tadbirkorlikni o‘qiyman.'),
   storyTitle: t('How it started', 'Qanday boshlangan'),
   storySub: t('Four moments, in my own words.', 'To‘rt lahza, o‘z so‘zlarim bilan.'),
   introCaption: t('On stage. I talk a lot about shipping small things fast.', 'Sahnada. Kichik narsalarni tez chiqarish haqida ko‘p gapiraman.'),
@@ -49,10 +46,9 @@ export const ui = {
   visit: t('Open', 'Ochish'),
   proof: t('Proof', 'Isbot'),
   collectionTitle: t('Everything else', 'Qolgan hammasi'),
-  collectionSub: t('Every project, team and award, newest first.', 'Barcha loyihalar, jamoalar va mukofotlar, eng yangisi birinchi.'),
+  collectionSub: t('The teams, communities and awards around the work above, newest first.', 'Yuqoridagi ishlar atrofidagi jamoalar, hamjamiyatlar va mukofotlar, eng yangisi birinchi.'),
   filters: {
     all: t('All', 'Hammasi'),
-    started: t('Started', 'Asos solganlarim'),
     teams: t('Teams', 'Jamoalar'),
     community: t('Community', 'Hamjamiyat'),
     awards: t('Awards', 'Mukofotlar'),
@@ -60,12 +56,6 @@ export const ui = {
   photos: t('Photos', 'Rasmlar'),
   momentsTitle: t('Moments', 'Lahzalar'),
   momentsSub: t('Real photos. No stock, no AI.', 'Haqiqiy rasmlar. Stok ham, AI ham emas.'),
-  speakingTitle: t('Speaking', 'Chiqishlar'),
-  speakingSub: t('Schools, camps, hackathons and conferences. Happy to come to yours.', 'Maktablar, lagerlar, xakatonlar va konferensiyalar. Sizning tadbiringizga ham bajonidil kelaman.'),
-  topicsTitle: t('What I talk about', 'Nimalar haqida gapiraman'),
-  pressTitle: t('Press kit', 'Press-kit'),
-  pressText: t('Bios in English and Uzbek, photos, logos and a fact sheet where every number has a source.', 'Ingliz va o‘zbek tilidagi bio, rasmlar, logotiplar va har bir raqami manbali faktlar varag‘i.'),
-  pressOpen: t('Open the press kit', 'Press-kitni ochish'),
   askTitle: t('Ask me anything.', 'Istalgan narsani so‘rang.'),
   askSub: t('Tap a question for a quick answer, or write your own. It lands in my Telegram, and I answer myself.', 'Tezkor javob uchun savolni bosing yoki o‘zingiz yozing. Xabar to‘g‘ri Telegramimga keladi, o‘zim javob beraman.'),
   askPlaceholder: t('Type your question or idea…', 'Savolingiz yoki g‘oyangizni yozing…'),
@@ -157,34 +147,30 @@ export const featured: Featured[] = [
   },
 ];
 
-export type Kind = 'started' | 'teams' | 'community' | 'awards';
+export type Kind = 'teams' | 'community' | 'awards';
 export type Item = {year: number; when: string; name: string; kind: Kind; note: T; ring?: T; href?: string; photos?: string[]};
 
 const P = (dir: string, files: string[]) => files.map(f => `${M}/${dir}/${f}.webp`);
 
 export const collection: Item[] = [
   {year: 2026.95, when: '2026', name: 'President Tech Award', kind: 'awards', ring: t('3rd · $50K', '3-o‘rin · $50K'), note: t('Uzbekistan’s national tech startup award', 'O‘zbekistonning milliy texnologik startap mukofoti'), href: TG(3240)},
-  {year: 2026.94, when: '2026', name: 'Archa', kind: 'started', note: t('New Year game. 6M+ players, sold for $10K', 'Yangi yil o‘yini. 6M+ o‘yinchi, $10K ga sotildi'), href: 'https://www.archa.site'},
-  {year: 2026.93, when: '2026', name: 'Hackathon in Namangan', kind: 'awards', ring: t('Won', 'G‘olib'), note: t('Same week as the award and the Archa sale', 'Mukofot va Archa sotilgan hafta'), href: TG(3241)},
+  {year: 2026.93, when: '2026', name: 'Hackathon in Namangan', kind: 'awards', ring: t('Won', 'G‘olib'), note: t('The same week as the President Tech Award', 'President Tech Award bilan bir haftada'), href: TG(3241)},
   {year: 2026.9, when: '2026', name: 'INNO Technopark', kind: 'teams', note: t('Youth initiatives: hackathon → incubation → an office', 'Yoshlar tashabbuslari: xakaton → inkubatsiya → ofis')},
   {year: 2026.89, when: '2026', name: 'BMU AI Club', kind: 'community', note: t('Co-founder. Weekly meetups where students build with AI', 'Hammuassis. Talabalar AI bilan narsa quradigan haftalik uchrashuvlar'), href: 'https://t.me/bmuaiclub'},
-  {year: 2026.8, when: '2026', name: 'Empira', kind: 'started', note: t('AI 3D lab for schools. Startup Garage resident', 'Maktablar uchun AI 3D laboratoriya. Startup Garage rezidenti'), href: 'https://empira.uz'},
   {year: 2026.79, when: '2026', name: 'National AI Hackathon', kind: 'awards', ring: t('1st in EdTech', 'EdTech’da 1-o‘rin'), note: t('150+ participants, 72 hours', '150+ ishtirokchi, 72 soat'), href: TG(3133), photos: P('achievements/national-ai-hackathon', ['01-winners-photo', '02-team-selfie'])},
   {year: 2026.6, when: '2026', name: 'Atlon.uz', kind: 'teams', note: t('CTO. 500+ participants in 12 cities', 'CTO. 12 shaharda 500+ ishtirokchi'), href: 'https://atlon.uz'},
   {year: 2026.5, when: '2026', name: '100M so‘m government grant', kind: 'awards', ring: t('100M so‘m', '100 mln so‘m'), note: t('For EduGrants, from the Specialized Schools Agency', 'EduGrants uchun, Ixtisoslashtirilgan ta’lim muassasalari agentligidan'), href: TG(3068), photos: P('achievements/100m-uzs-grant', ['01-grant-award', '02-team-photo'])},
   {year: 2026.4, when: '2026', name: 'Mirzo Ulug‘bek Vorislari', kind: 'awards', ring: t('Republic winner', 'Respublika g‘olibi'), note: t('Top 35 of 48,000+ applicants', '48 000+ ishtirokchidan top 35'), photos: P('achievements/mirzo-ulugbek-vorislari', ['01-award-portrait', '02-team-award-photo'])},
   {year: 2026.2, when: '2026', name: 'Startup Ambassadors', kind: 'teams', note: t('Project Manager of a national youth startup network. Named Best Employee', 'Milliy yoshlar startap tarmog‘ida loyiha menejeri. Eng yaxshi xodim'), href: 'https://www.startupambassadors.uz'},
   {year: 2026.1, when: '2026', name: 'StartUpper', kind: 'community', note: t('Founder community and Telegram bot, with the Start 7 marathon', 'Asoschilar hamjamiyati va Telegram bot, Start 7 marafoni bilan')},
-  {year: 2025.8, when: '2025', name: 'Lumora', kind: 'started', note: t('National IT case competitions: 15 events, 1,000+ students', 'Milliy IT keys musobaqalari: 15 tadbir, 1 000+ talaba'), photos: P('projects/lumora', ['04-closing-stage', '03-participants-group', '02-competition-session'])},
+  {year: 2025.8, when: '2025', name: 'Lumora', kind: 'teams', note: t('Co-founder. National IT case competitions: 15 events, 1,000+ students', 'Hammuassis. Milliy IT keys musobaqalari: 15 tadbir, 1 000+ talaba'), photos: P('projects/lumora', ['04-closing-stage', '03-participants-group', '02-competition-session'])},
   {year: 2025.6, when: '2025', name: 'IT Park Startup Day', kind: 'awards', ring: t('1st of 25', '25 tadan 1-o‘rin'), note: t('With MentorGo', 'MentorGo bilan'), photos: P('achievements/startup-day', ['02-award-photo', '01-event-photo'])},
   {year: 2025.5, when: '2025', name: 'LaunchX', kind: 'awards', ring: t('99% scholarship', '99% grant'), note: t('Entrepreneurship programme, under 10% acceptance', 'Tadbirkorlik dasturi, qabul 10% dan kam')},
   {year: 2025.4, when: '2025', name: 'NYU Abu Dhabi', kind: 'awards', ring: t('Selected', 'Tanlandi'), note: t('Summer pre-college programme', 'Yozgi pre-college dasturi')},
-  {year: 2024.9, when: '2024', name: 'MentorGo', kind: 'started', note: t('Study-abroad mentors. 3,000+ students', 'Chet elda o‘qish mentorlari. 3 000+ talaba'), href: 'https://mentorgo.uz'},
   {year: 2024.6, when: '2024', name: 'New Uzbekistan University', kind: 'teams', note: t('Built DavomatAI, a face-recognition attendance system', 'Yuzni taniydigan DavomatAI davomat tizimini qurdim')},
   {year: 2024.5, when: '2024', name: 'Business Championship', kind: 'awards', ring: t('1st place', '1-o‘rin'), note: t('National, with Target International School', 'Milliy, Target International School bilan')},
   {year: 2024.2, when: '2024 – now', name: 'Digital Generation Uzbekistan', kind: 'community', note: t('AI mentor at 4 national camps, 350+ students', '4 ta milliy lagerda AI mentor, 350+ o‘quvchi'), href: 'https://digitalgeneration.uz', photos: P('experiences-and-events/digital-generation-uzbekistan', ['07-building-at-camp', '04-mentor-session', '06-classroom-session'])},
-  {year: 2023.9, when: '2023 – 2026', name: 'Hackathons', kind: 'awards', ring: t('10+ wins', '10+ g‘alaba'), note: t('National and university hackathons', 'Milliy va universitet xakatonlari'), photos: P('experiences-and-events/hackathons', ['02-prize-photo', '03-building-session', '04-event-team-photo'])},
-  {year: 2023.6, when: '2023', name: 'EduGrants', kind: 'started', note: t('Scholarship platform. 300,000+ students', 'Grantlar platformasi. 300 000+ talaba'), href: 'https://edugrants.uz'},
+  {year: 2024.95, when: '2024 – 2026', name: 'Hackathons', kind: 'awards', ring: t('10+ wins', '10+ g‘alaba'), note: t('National and university hackathons', 'Milliy va universitet xakatonlari'), photos: P('experiences-and-events/hackathons', ['02-prize-photo', '03-building-session', '04-event-team-photo'])},
   {year: 2023.5, when: '2023', name: 'Top 100 Students of Uzbekistan', kind: 'awards', ring: t('Top 100', 'Top 100'), note: t('Ministry of Education, from 20,000', 'Xalq ta’limi vazirligi, 20 000 tadan'), photos: P('achievements/top-100-students-uzbekistan', ['02-award-ceremony', '01-national-group-photo'])},
   {year: 2023.3, when: '2023', name: 'Kelajak Yoshlari', kind: 'awards', ring: t('Full scholarship', 'To‘liq grant'), note: t('From 1,500+ applicants', '1 500+ nomzoddan')},
 ];
@@ -193,11 +179,9 @@ export const collection: Item[] = [
 export type Icon = 'trophy' | 'bolt' | 'coin' | 'cap' | 'star' | 'medal' | 'rocket' | 'chat';
 export const itemArt: Record<string, {logo: string} | {icon: Icon}> = {
   'President Tech Award': {icon: 'trophy'},
-  'Archa': {logo: `${M}/site/archa.svg`},
   'Hackathon in Namangan': {icon: 'bolt'},
   'INNO Technopark': {logo: `${M}/site/inno.png`},
   'BMU AI Club': {logo: `${M}/site/bmu.png`},
-  'Empira': {logo: `${M}/site/empira.png`},
   'National AI Hackathon': {icon: 'bolt'},
   'Atlon.uz': {logo: `${M}/site/atlon.png`},
   '100M so‘m government grant': {icon: 'coin'},
@@ -208,12 +192,10 @@ export const itemArt: Record<string, {logo: string} | {icon: Icon}> = {
   'IT Park Startup Day': {icon: 'trophy'},
   'LaunchX': {icon: 'rocket'},
   'NYU Abu Dhabi': {icon: 'cap'},
-  'MentorGo': {logo: `${M}/site/mentorgo.png`},
   'New Uzbekistan University': {logo: `${M}/site/newuu.png`},
   'Business Championship': {icon: 'trophy'},
   'Digital Generation Uzbekistan': {logo: `${M}/site/digital-generation.png`},
   'Hackathons': {icon: 'bolt'},
-  'EduGrants': {logo: `${M}/site/edugrants.png`},
   'Top 100 Students of Uzbekistan': {icon: 'star'},
   'Kelajak Yoshlari': {icon: 'cap'},
 };
@@ -221,30 +203,15 @@ export const itemArt: Record<string, {logo: string} | {icon: Icon}> = {
 export type Moment = {src: string; caption: T; tall?: boolean};
 
 export const moments: Moment[] = [
-  {src: `${M}/achievements/100m-uzs-grant/01-grant-award.webp`, caption: t('100,000,000 so‘m for EduGrants.', 'EduGrants uchun 100 000 000 so‘m.')},
-  {src: `${M}/achievements/startup-day/02-award-photo.webp`, caption: t('1st of 25 at IT Park Startup Day.', 'IT Park Startup Day: 25 tadan 1-o‘rin.')},
+  {src: `${M}/achievements/100m-uzs-grant/01-grant-award.webp`, caption: t('Getting the grant for EduGrants.', 'EduGrants uchun grantni olayotganda.')},
+  {src: `${M}/achievements/startup-day/02-award-photo.webp`, caption: t('MentorGo wins Startup Day.', 'MentorGo Startup Day’da g‘olib.')},
   {src: `${M}/experiences-and-events/school-events/02-from-idea-to-architecture-talk.webp`, caption: t('“Is your idea good?” Talking to students.', '“G‘oyangiz yaxshimi?” O‘quvchilar bilan.'), tall: true},
-  {src: `${M}/achievements/national-ai-hackathon/01-winners-photo.webp`, caption: t('National AI Hackathon. Empira won EdTech.', 'Milliy AI xakatoni. Empira EdTech’da g‘olib.')},
+  {src: `${M}/achievements/national-ai-hackathon/01-winners-photo.webp`, caption: t('72 hours later: Empira.', '72 soatdan keyin: Empira.')},
   {src: `${M}/achievements/mirzo-ulugbek-vorislari/01-award-portrait.webp`, caption: t('Mirzo Ulug‘bek Vorislari, republic stage.', 'Mirzo Ulug‘bek Vorislari, respublika bosqichi.'), tall: true},
   {src: `${M}/experiences-and-events/digital-generation-uzbekistan/07-building-at-camp.webp`, caption: t('Building at a Digital Generation camp.', 'Digital Generation lagerida.')},
   {src: `${M}/experiences-and-events/team-photos/01-team-outdoors.webp`, caption: t('The team.', 'Jamoa.')},
-  {src: `${M}/experiences-and-events/conferences-workshops-and-speaking/07-speaking-on-stage.webp`, caption: t('On stage.', 'Sahnada.'), tall: true},
-  {src: `${M}/projects/lumora/04-closing-stage.webp`, caption: t('Lumora finals. 1,000+ students over the year.', 'Lumora finali. Bir yilda 1 000+ talaba.')},
+  {src: `${M}/projects/lumora/04-closing-stage.webp`, caption: t('Lumora finals.', 'Lumora finali.')},
   {src: `${M}/experiences-and-events/hackathons/02-prize-photo.webp`, caption: t('Another hackathon, another cheque.', 'Yana bir xakaton, yana bir sertifikat.'), tall: true},
-];
-
-export const talks: {name: T; where: T; when: string; img?: string; logo?: string}[] = [
-  {name: t('From Idea to Architecture: is your idea good?', 'G‘oyadan arxitekturagacha: g‘oyangiz yaxshimi?'), where: t('NIS AI School, Namangan', 'NIS AI School, Namangan'), when: '2026', img: `${M}/experiences-and-events/school-events/02-from-idea-to-architecture-talk.webp`},
-  {name: t('AI and no-code for students', 'O‘quvchilar uchun AI va no-code'), where: t('Digital Generation Uzbekistan · 4 national camps, 350+ students', 'Digital Generation Uzbekistan · 4 milliy lager, 350+ o‘quvchi'), when: '2024 – now', img: `${M}/experiences-and-events/digital-generation-uzbekistan/06-classroom-session.webp`},
-  {name: t('Weekly build sessions', 'Haftalik qurish mashg‘ulotlari'), where: t('BMU AI Club, Tashkent', 'BMU AI Club, Toshkent'), when: '2026', logo: `${M}/site/bmu.png`},
-  {name: t('EduCast: 20+ interviews with scholarship winners', 'EduCast: grant g‘oliblari bilan 20+ suhbat'), where: t('EduGrants', 'EduGrants'), when: '2023 – now', logo: `${M}/site/edugrants.png`},
-];
-
-export const speakingTopics: T[] = [
-  t('Getting to millions of users with a 0 so‘m ad budget', '0 so‘m reklama byudjeti bilan millionlab foydalanuvchiga yetish'),
-  t('AI agents that let a team of 4 work like 40', '4 kishilik jamoani 40 kishidek ishlatadigan AI agentlar'),
-  t('Building from Uzbekistan instead of leaving it', 'O‘zbekistondan ketmasdan, shu yerda qurish'),
-  t('Hackathons: how to ship something real in 72 hours', 'Xakatonlar: 72 soatda haqiqiy narsa chiqarish'),
 ];
 
 export type QA = {q: T; a: T; links?: {label: T; href: string}[]};
@@ -259,12 +226,8 @@ export const asks: QA[] = [
     'O‘yin faqat do‘stlaring o‘ynasa ishlaydi, shuning uchun har bir o‘yinchi do‘stlarini olib keladi. O‘zing haqingda 10 ta savolga javob berasan, archangni ulashasan, do‘stlar topadi, eng yaxshi topgan tepaga chiqadi. 3 milliondan ortiq o‘yinchi faqat Instagram storylardan kelgan. Reklamaga 0 so‘m sarfladim, birinchi kechaning ko‘p qismini esa serverni qayta ishga tushirish bilan o‘tkazdim.'),
     links: [{label: t('Live counter', 'Jonli hisoblagich'), href: 'https://www.archa.site'}, {label: t('The numbers', 'Raqamlar'), href: TG(3241)}]},
   {q: t('What are you looking for?', 'Nima izlayapsiz?'), a: t(
-    'A startup residency or accelerator abroad for summer 2027, after my foundation year. Also: stages to speak on, hackathons to judge or join, and founders and investors who want to build with young people in Central Asia.',
-    'Foundation yilidan keyin, 2027-yil yozida chet eldagi startap rezidentlik yoki akselerator. Shuningdek: chiqish qilish uchun sahnalar, hakam yoki ishtirokchi bo‘ladigan xakatonlar va Markaziy Osiyo yoshlari bilan birga qurishni istagan asoschi va investorlar.')},
-  {q: t('Can I invite you to speak?', 'Sizni chiqishga taklif qilsam bo‘ladimi?'), a: t(
-    'Yes. I speak in English and Uzbek, at schools, universities, camps and conferences. Write the date, the audience and the topic below, and grab the press kit for bios and photos.',
-    'Albatta. Ingliz va o‘zbek tillarida maktab, universitet, lager va konferensiyalarda chiqish qilaman. Quyida sana, auditoriya va mavzuni yozing, bio va rasmlar uchun press-kitni oling.'),
-    links: [{label: t('Press kit', 'Press-kit'), href: '/press'}]},
+    'A startup residency or accelerator abroad for summer 2027, after my foundation year. Also: hackathons to join, and founders and investors who want to build with young people in Central Asia.',
+    'Foundation yilidan keyin, 2027-yil yozida chet eldagi startap rezidentlik yoki akselerator. Shuningdek: qatnashadigan xakatonlar va Markaziy Osiyo yoshlari bilan birga qurishni istagan asoschi va investorlar.')},
 ];
 
 // Pages for a single program or reviewer: alisherov.com/for/<slug>. Opens are tracked in /admin.
@@ -297,7 +260,7 @@ export const cv = {
     {org: 'British Management University', place: 'Tashkent, Uzbekistan', what: 'Bachelor’s programme, Foundation Year (validated by the University of Reading, UK)', when: 'Sept 2026 – 2030', note: 'Full scholarship. Chose it over full-ride offers in Hong Kong and China to keep building in Uzbekistan.'},
     {org: 'NIS AI School', place: 'Namangan, Uzbekistan', what: 'High school diploma. GPA 5.0 / 5.0', when: 'Sept 2025 – June 2026', note: 'Full scholarship ($3,000 a year). School President: ran 10+ projects, including an Ideathon for 100+ students.'},
     {org: 'Target International School', place: 'Tashkent, Uzbekistan', what: 'High school. GPA 5.0 / 5.0', when: 'Sept 2024 – June 2025', note: 'Full scholarship ($5,000 a year). 1st place, National Business Championship.'},
-    {org: 'Najot Ta’lim', place: 'Tashkent, Uzbekistan', what: 'Backend engineering programme', when: 'Apr 2023 – May 2024', note: 'Full one-year scholarship ($4,000). Where I learned to code and started doing hackathons.'},
+    {org: 'Najot Ta’lim', place: 'Tashkent, Uzbekistan', what: 'Backend engineering programme', when: 'Apr 2023 – May 2024', note: 'Full one-year scholarship ($4,000). Where I learned to code.'},
   ],
   experience: [
     {org: 'EduGrants', link: 'edugrants.uz', role: 'Founder & CEO', when: 'Aug 2023 – Present', points: [
@@ -323,7 +286,7 @@ export const cv = {
   ],
   projects: [
     {org: 'Archa', what: 'a New Year game for friends (archa.site)', when: 'Nov – Dec 2026', text: 'Friends guess your answers, and whoever knows you best ends up at the top of your tree. 6M+ players in 10 days with 0 so‘m spent on ads; kept it running through tens of server crashes on the first night, then sold it for $10,000.'},
-    {org: 'alisherov.com', what: 'this site', when: 'Next.js, TypeScript', text: 'One data file drives the site in English and Uzbek, a press kit, per-program pages with open tracking, and this CV.'},
+    {org: 'alisherov.com', what: 'this site', when: 'Next.js, TypeScript', text: 'One data file drives the site in English and Uzbek, per-program pages with open tracking, and this CV.'},
   ],
   honors: [
     {name: 'President Tech Award', text: '3rd place: $50,000 prize, Uzbekistan’s national tech startup award', when: '2026'},
