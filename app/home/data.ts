@@ -40,7 +40,7 @@ export const ui = {
     '18 yoshdaman, Namangandanman. Odamlar o‘zi topib, do‘stlariga ulashadigan narsalar quraman: yangi yil o‘yini, grantlar platformasi, maktablar uchun AI laboratoriya. Toshkentdagi British Management University’da AI va tadbirkorlikni o‘qiyman.'),
   storyTitle: t('How it started', 'Qanday boshlangan'),
   storySub: t('Four moments, in my own words.', 'To‘rt lahza, o‘z so‘zlarim bilan.'),
-  introCaption: t('On stage. I talk a lot about shipping small things fast.', 'Sahnada. Kichik narsalarni tez chiqarish haqida ko‘p gapiraman.'),
+  introCaption: t('My mentor desk at a Digital Generation camp.', 'Digital Generation lageridagi mentor stolim.'),
   workTitle: t('Things I built', 'Men qurgan narsalar'),
   workSub: t('Every number links to its proof. Click one.', 'Har bir raqam o‘z isbotiga olib boradi. Bosib ko‘ring.'),
   visit: t('Open', 'Ochish'),
@@ -205,7 +205,6 @@ export type Moment = {src: string; caption: T; tall?: boolean};
 export const moments: Moment[] = [
   {src: `${M}/achievements/100m-uzs-grant/01-grant-award.webp`, caption: t('Getting the grant for EduGrants.', 'EduGrants uchun grantni olayotganda.')},
   {src: `${M}/achievements/startup-day/02-award-photo.webp`, caption: t('MentorGo wins Startup Day.', 'MentorGo Startup Day’da g‘olib.')},
-  {src: `${M}/experiences-and-events/school-events/02-from-idea-to-architecture-talk.webp`, caption: t('“Is your idea good?” Talking to students.', '“G‘oyangiz yaxshimi?” O‘quvchilar bilan.'), tall: true},
   {src: `${M}/achievements/national-ai-hackathon/01-winners-photo.webp`, caption: t('72 hours later: Empira.', '72 soatdan keyin: Empira.')},
   {src: `${M}/achievements/mirzo-ulugbek-vorislari/01-award-portrait.webp`, caption: t('Mirzo Ulug‘bek Vorislari, republic stage.', 'Mirzo Ulug‘bek Vorislari, respublika bosqichi.'), tall: true},
   {src: `${M}/experiences-and-events/digital-generation-uzbekistan/07-building-at-camp.webp`, caption: t('Building at a Digital Generation camp.', 'Digital Generation lagerida.')},

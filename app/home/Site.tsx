@@ -80,11 +80,38 @@ function Nav({lang}: {lang: Lang}) {
 }
 
 /* The one authored motion: scrolling pulls the camera from the table to the window, and the second line arrives. */
+// Where the DVD player's red light sits in each hero picture (fractions of its width and height).
+const LED = {desk: {w: 2400, h: 1350, x: .799, y: .781}, mob: {w: 720, h: 1200, x: .735, y: .781}};
+
 function Hero({lang}: {lang: Lang}) {
   const ref = useRef<HTMLElement>(null);
+  const media = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const el = ref.current;
-    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { el?.style.setProperty('--p', '1'); return; }
+    const el = ref.current, box = media.current;
+    if (!el || !box) return;
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Pin the light to the LED in the picture, whatever the crop.
+    const place = () => {
+      const m = window.matchMedia('(max-width: 700px)').matches ? LED.mob : LED.desk;
+      const w = box.clientWidth, h = box.clientHeight, k = Math.max(w / m.w, h / m.h);
+      box.style.setProperty('--lx', `${((w - m.w * k) / 2 + m.x * m.w * k).toFixed(1)}px`);
+      box.style.setProperty('--ly', `${((h - m.h * k) / 2 + m.y * m.h * k).toFixed(1)}px`);
+    };
+    place();
+    // The light comes on: dark room, the LED flickers, then its red glow fills the scene.
+    const timers: number[] = [];
+    if (still || window.scrollY > 40) el.classList.add('is-lit', 'is-now');
+    else {
+      const img = box.querySelector('img');
+      let started = false;
+      const go = () => {
+        if (started) return; started = true;
+        timers.push(window.setTimeout(() => el.classList.add('is-flick'), 350));
+        timers.push(window.setTimeout(() => el.classList.add('is-lit'), 1250));
+      };
+      if (img && !img.complete) { img.addEventListener('load', go, {once: true}); timers.push(window.setTimeout(go, 2500)); } else go();
+    }
+    if (still) { el.style.setProperty('--p', '1'); window.addEventListener('resize', place); return () => window.removeEventListener('resize', place); }
     let raf = 0;
     const set = () => {
       raf = 0;
@@ -92,23 +119,30 @@ function Hero({lang}: {lang: Lang}) {
       const span = el.offsetHeight - window.innerHeight;
       const p = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0;
       el.style.setProperty('--p', p.toFixed(4));
+      if (p > .02) el.classList.add('is-lit');
     };
     const on = () => { if (!raf) raf = requestAnimationFrame(set); };
+    const resize = () => { place(); on(); };
     set();
     window.addEventListener('scroll', on, {passive: true});
-    window.addEventListener('resize', on);
-    return () => { window.removeEventListener('scroll', on); window.removeEventListener('resize', on); cancelAnimationFrame(raf); };
+    window.addEventListener('resize', resize);
+    return () => { window.removeEventListener('scroll', on); window.removeEventListener('resize', resize); cancelAnimationFrame(raf); timers.forEach(clearTimeout); };
   }, []);
   const a = tr(ui.heroA, lang);
   const word = lang === 'en' ? 'wire' : 'sim';
   const at = a.lastIndexOf(word);
   return (
     <header id="top" ref={ref} className="ns-hero">
+      <noscript><style>{'.ns-hero-dark,.ns-hero-led{display:none}'}</style></noscript>
       <div className="ns-hero-stage">
-        <picture>
-          <source media="(max-width: 700px)" srcSet="/media/site/hero-m.webp"/>
-          <img className="ns-hero-img" src="/media/site/hero.webp" alt={lang === 'en' ? 'Painting: a boy alone at a workbench at night, fixing an opened DVD player by lamplight with a red wire in his hands.' : 'Rasm: bola kechasi yolg‘iz ish stolida, chiroq yorug‘ida ochilgan DVD pleyerni tuzatmoqda, qo‘lida qizil sim.'} fetchPriority="high"/>
-        </picture>
+        <div ref={media} className="ns-hero-media">
+          <picture>
+            <source media="(max-width: 700px)" srcSet="/media/site/hero-m.webp"/>
+            <img className="ns-hero-img" src="/media/site/hero.webp" width={2400} height={1350} alt={lang === 'en' ? 'Painting: at night a boy leans over an opened DVD player, holding the red wire he just reconnected; its red light has come on and lights up his face.' : 'Rasm: kechasi bola ochilgan DVD pleyer ustiga engashgan, qo‘lida hozirgina ulagan qizil sim; pleyerning qizil chirog‘i yonib, yuzini yoritmoqda.'} fetchPriority="high"/>
+          </picture>
+          <div className="ns-hero-dark" aria-hidden="true"/>
+          <span className="ns-hero-led" aria-hidden="true"/>
+        </div>
         <div className="ns-hero-shade" aria-hidden="true"/>
         <div className="ns-hero-copy">
           <h1 className="ns-hero-a">{at >= 0 ? <>{a.slice(0, at)}<span className="ns-wire">{word}</span>{a.slice(at + word.length)}</> : a}</h1>
@@ -234,7 +268,7 @@ function Intro({lang}: {lang: Lang}) {
           <p className="ns-lead">{tr(ui.introLead, lang)}</p>
         </div>
         <figure className="ns-intro-photo">
-          <img src="/media/site/about-stage.webp" alt={lang === 'en' ? 'Nurbek speaking on stage' : 'Nurbek sahnada'} loading="lazy"/>
+          <img src="/media/site/about-mentoring.webp" alt={lang === 'en' ? 'Nurbek at a desk with a monitor and a laptop, wearing a mentor badge' : 'Nurbek monitor va noutbuk yonidagi stolda, mentor nishoni bilan'} loading="lazy"/>
           <figcaption className="ns-hand">{tr(ui.introCaption, lang)}</figcaption>
         </figure>
       </div>
