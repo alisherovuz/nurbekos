@@ -59,6 +59,7 @@ body:has(.ns) { height: auto; overflow: visible; cursor: auto; font-size: 16px; 
 .ns-cv:hover { background: var(--wire); border-color: var(--wire); color: #fff; }
 
 /* hero: sticky stage, --p from 0 to 1 over the scroll */
+.ns { --wx: calc(max(0px, (100vw - 1200px) / 2) + clamp(20px, 4vw, 48px) / 2); }
 .ns-hero { --p: 0; position: relative; height: 210vh; height: 210svh; background: var(--night); }
 .ns-hero-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 .ns-hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%;
@@ -71,7 +72,7 @@ body:has(.ns) { height: auto; overflow: visible; cursor: auto; font-size: 16px; 
 .ns-wire { color: #ff4a3d; }
 .ns-hero-b { margin-top: 22px; font-family: var(--display); font-weight: 500; font-size: clamp(1.3rem, 2.6vw, 2.1rem); line-height: 1.15; letter-spacing: -0.02em; color: #f0d9b0; max-width: 22ch;
   opacity: clamp(0, calc((var(--p) - .28) * 3.2), 1); transform: translateY(calc((1 - clamp(0, calc((var(--p) - .28) * 3.2), 1)) * 18px)); }
-.ns-hero-foot { position: absolute; left: clamp(20px, 6vw, 96px); right: clamp(20px, 4vw, 48px); bottom: 28px; display: flex; justify-content: space-between; align-items: center; gap: 16px; color: #d9d3c6; font-size: .92rem; }
+.ns-hero-foot { position: absolute; left: auto; right: clamp(20px, 4vw, 48px); bottom: 28px; display: flex; justify-content: flex-end; align-items: center; gap: 16px; color: #d9d3c6; font-size: .92rem; }
 .ns-hero-see { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: #fff; padding: 10px 18px; border-radius: 999px; border: 1.5px solid rgba(255, 255, 255, .55); transition: background-color .2s, border-color .2s; }
 .ns-hero-see:hover { background: rgba(255, 255, 255, .12); border-color: #fff; }
 @media (prefers-reduced-motion: reduce) {
@@ -224,8 +225,6 @@ a.ns-item-name .ns-ico { width: 14px; height: 14px; opacity: .55; }
   .ns-talks li { grid-template-columns: 1fr; gap: 4px; }
   .ns-hero-shade { background: linear-gradient(180deg, rgba(6, 10, 20, .82) 0%, rgba(6, 10, 20, .35) 42%, rgba(6, 10, 20, 0) 60%), linear-gradient(0deg, rgba(6, 10, 20, .8) 0%, rgba(6, 10, 20, 0) 30%); }
   .ns-hero-copy { top: 92px; }
-  .ns-hero-foot { flex-direction: column; align-items: flex-start; }
-  .ns-hero-foot > span { display: none; }
   .ns-wall { columns: 2 140px; column-gap: 14px; }
   .ns-wall li { margin-bottom: 16px; }
   .ns-wall .ns-hand { font-size: 1.05rem; }
@@ -286,3 +285,25 @@ a.ns-item-name .ns-ico { width: 14px; height: 14px; opacity: .55; }
 .ns-facts-meta { color: var(--mute); font-size: .9rem; margin-left: 6px; }
 .ns-facts strong a { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line); }
 .ns-facts-src { margin-top: 6px; }
+
+/* The wire: from the boy's hands in the hero, down the margin, to the work. */
+.ns-cue { position: absolute; left: calc(var(--wx) - 20px); bottom: 0; width: clamp(150px, 16vw, 200px); display: block; color: #ffd7cf; }
+.ns-cue svg { display: block; width: 100%; height: auto; overflow: visible; }
+.ns-cue path { fill: none; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.ns-cue-wire { stroke: #ff4a3d; stroke-width: 2.5; }
+.ns-cue-flow { stroke: #ffd2c9; stroke-width: 2.5; stroke-dasharray: 18 382; animation: ns-flow 2.4s cubic-bezier(.45, 0, .55, 1) infinite; }
+@keyframes ns-flow { from { stroke-dashoffset: 18; } to { stroke-dashoffset: -400; } }
+.ns-cue .ns-hand { position: absolute; left: 58%; top: -6px; white-space: nowrap; font-size: clamp(1.25rem, 1.8vw, 1.6rem); transform: rotate(-4deg); color: #ffd7cf; transition: color .2s; }
+.ns-cue:hover .ns-hand { color: #fff; }
+.ns-cue:focus-visible { outline-offset: 6px; }
+.ns-has-wire { position: relative; }
+.ns-wire-run { --w: 0; position: absolute; top: 0; bottom: 0; left: calc(var(--wx) - 20px); width: 40px; pointer-events: none; }
+.ns-wire-run svg { width: 100%; height: 100%; overflow: visible; }
+.ns-wire-run path { fill: none; stroke: var(--wire); stroke-width: 2.5; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--w)); }
+.ns-led { position: absolute; left: 50%; bottom: -7px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: #5a1512; border: 2px solid var(--wire-deep); transition: background-color .5s var(--ease), box-shadow .7s var(--ease); }
+.ns-wire-run.is-on .ns-led { background: #ff4a3d; box-shadow: 0 0 0 4px rgba(255, 74, 61, .18), 0 0 18px 4px rgba(255, 74, 61, .55); }
+@media (prefers-reduced-motion: reduce) { .ns-cue-flow { animation: none; opacity: 0; } }
+@media (max-width: 760px) {
+  .ns-cue { width: 150px; }
+  .ns-cue .ns-hand { left: 50%; }
+}

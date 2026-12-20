@@ -87,8 +87,25 @@ function Hero({lang}: {lang: Lang}) {
           <h1 className="ns-hero-a">{at >= 0 ? <>{a.slice(0, at)}<span className="ns-wire">{word}</span>{a.slice(at + word.length)}</> : a}</h1>
           <p className="ns-hero-b">{tr(ui.heroB, lang)}</p>
         </div>
+        <a href="#about" className="ns-cue" aria-label={lang === 'en' ? 'Scroll down' : 'Pastga o‘tish'}>
+          <svg viewBox="0 0 200 190" aria-hidden="true">
+            <defs>
+              <linearGradient id="ns-cue-g" gradientUnits="userSpaceOnUse" x1="200" y1="0" x2="118" y2="0">
+                <stop offset="0" stopColor="#fff" stopOpacity="0"/>
+                <stop offset="1" stopColor="#fff"/>
+              </linearGradient>
+              <mask id="ns-cue-fade" maskUnits="userSpaceOnUse" x="-20" y="-20" width="240" height="230">
+                <rect x="-20" y="-20" width="240" height="230" fill="url(#ns-cue-g)"/>
+              </mask>
+            </defs>
+            <g mask="url(#ns-cue-fade)">
+              <path className="ns-cue-wire" d={CUE_PATH} pathLength={400}/>
+              <path className="ns-cue-flow" d={CUE_PATH} pathLength={400}/>
+            </g>
+          </svg>
+          <span className="ns-hand">{tr(ui.heroFollow, lang)}</span>
+        </a>
         <div className="ns-hero-foot">
-          <span>{tr(person.role, lang)}</span>
           <a href="#work" className="ns-hero-see">{tr(ui.heroSee, lang)} <Arrow d="down"/></a>
         </div>
       </div>
@@ -96,10 +113,48 @@ function Hero({lang}: {lang: Lang}) {
   );
 }
 
+// The wire from the hero, coming in from the scene, one loop, then down off the screen.
+const CUE_PATH = 'M200 30 C 168 34, 140 26, 118 42 C 100 56, 108 84, 128 78 C 148 72, 140 44, 112 48 C 70 54, 20 78, 20 128 L 20 190';
+
+/** The same wire running down through the intro. It draws itself as you scroll,
+ *  and the red light at its end comes on when it reaches the work. */
+function Wire() {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    const host = el?.parentElement;
+    if (!el || !host) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { el.style.setProperty('--w', '1'); el.classList.add('is-on'); return; }
+    let raf = 0;
+    const set = () => {
+      raf = 0;
+      const r = host.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, (window.innerHeight * 0.72 - r.top) / r.height));
+      el.style.setProperty('--w', p.toFixed(4));
+      const on = p > 0.985;
+      el.classList.toggle('is-on', on);
+    };
+    const on = () => { if (!raf) raf = requestAnimationFrame(set); };
+    set();
+    window.addEventListener('scroll', on, {passive: true});
+    window.addEventListener('resize', on);
+    return () => { window.removeEventListener('scroll', on); window.removeEventListener('resize', on); cancelAnimationFrame(raf); };
+  }, []);
+  return (
+    <div ref={ref} className="ns-wire-run" aria-hidden="true">
+      <svg viewBox="0 0 40 1000" preserveAspectRatio="none">
+        <path d="M20 0 C 34 140, 6 260, 20 400 S 34 660, 20 800 S 8 940, 20 1000" pathLength={1}/>
+      </svg>
+      <span className="ns-led"/>
+    </div>
+  );
+}
+
 function Intro({lang}: {lang: Lang}) {
   const [open, setOpen] = useState(false);
   return (
-    <section id="about" className="ns-paper ns-sec">
+    <section id="about" className="ns-paper ns-sec ns-has-wire">
+      <Wire/>
       <div className="ns-wrap ns-intro">
         <div className="ns-intro-text">
           <h2 className="ns-h2">{tr(ui.introTitle, lang)}</h2>

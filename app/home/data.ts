@@ -34,6 +34,7 @@ export const ui = {
   heroA: t('It started with one missing wire.', 'Hammasi bitta uzilgan simdan boshlangan.'),
   heroB: t('Now millions use what I build.', 'Endi men qurgan narsalardan millionlab odam foydalanadi.'),
   heroSee: t('See the work', 'Loyihalarni ko‘rish'),
+  heroFollow: t('follow the wire', 'simga ergashing'),
   introTitle: t('Hi, I’m Nurbek.', 'Salom, men Nurbek.'),
   introLead: t(
     'I build products people find on their own. Archa reached 6 million players in 10 days without a single so‘m spent on ads. EduGrants grew from one Telegram channel to 300,000+ students. I’m 18, from Namangan, and I study at British Management University in Tashkent.',
