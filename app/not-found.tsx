@@ -1,17 +1,16 @@
 import Link from 'next/link';
-import './home/home.css';
+import './home/site.css';
 
 export const metadata = {title: 'Page not found · Nurbek Alisherov'};
 
 export default function NotFound() {
   return (
-    <div className="nb-home">
-      <main className="nb-hero" style={{minHeight: '100vh', display: 'flex', alignItems: 'center'}}>
-        <div className="nb-hero-in">
-          <p className="nb-eyebrow">404</p>
-          <h1>This page doesn't exist.</h1>
-          <p className="nb-tag">Maybe it moved, maybe it never was. Everything I do is on the home page.</p>
-          <Link href="/" className="nb-btn-dark" style={{display: 'inline-flex', alignItems: 'center', color: '#fff'}}>Go home →</Link>
+    <div className="ns">
+      <main className="ns-night ns-404">
+        <div className="ns-wrap">
+          <h1 className="ns-h2 ns-h2-big">This page has a missing <span className="ns-wire">wire</span>.</h1>
+          <p className="ns-sub">It moved, or it never was. Everything I do is on the home page.</p>
+          <Link href="/" className="ns-btn-wire" style={{marginTop: 32, display: 'inline-flex'}}>Go home</Link>
         </div>
       </main>
     </div>

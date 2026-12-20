@@ -2,7 +2,7 @@ import {recordEvent} from '@/lib/analytics';
 import {addMessage, notifyTelegram} from '@/lib/messages';
 import {clientIp, rateLimit} from '@/lib/store';
 
-const TOPICS = ['Collaboration', 'Speaking or event', 'Mentoring', 'Investment', 'Just saying hi'];
+const TOPICS = ['Collaboration', 'Speaking or event', 'Mentoring', 'Investment', 'Just saying hi', 'Question', 'Program'];
 
 export async function POST(req: Request) {
   if (!rateLimit(`contact:${clientIp(req)}`, 5, 10 * 60_000)) {

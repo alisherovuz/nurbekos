@@ -1,0 +1,36 @@
+/* The CV: a classic one-column résumé, the format reviewers scan fastest. Same look on screen and on paper. */
+.ns-resume { background: var(--paper-2); min-height: 100vh; }
+.cv-tools { display: flex; gap: 12px; align-items: center; padding-top: 24px; padding-bottom: 24px; }
+.cv-tools .ns-btn-line { margin-top: 0; }
+.cv-sheet {
+  width: min(210mm, 100% - 24px); margin: 0 auto 64px; background: #fff; color: #111;
+  padding: 15mm 17mm 14mm; box-shadow: 0 1px 0 var(--line), 0 18px 50px -30px rgba(22, 23, 27, .35);
+  font-family: var(--font-cv), Georgia, serif; font-size: 10.6pt; line-height: 1.32;
+}
+.cv-sheet a { color: inherit; }
+.cv-head { text-align: center; margin-bottom: 12pt; }
+.cv-head h1 { font-weight: 400; font-variant: small-caps; font-size: 25pt; letter-spacing: .5px; margin-bottom: 2pt; }
+.cv-head p { font-size: 9.6pt; }
+.cv-head i { font-style: normal; color: #888; margin: 0 6pt; }
+.cv-sheet h2 { font-weight: 400; font-size: 9.6pt; letter-spacing: 1.6px; text-transform: uppercase; border-bottom: .8pt solid #111; padding-bottom: 2pt; margin: 11pt 0 5pt; }
+.cv-item { margin-bottom: 5pt; break-inside: avoid; }
+.cv-row { display: flex; justify-content: space-between; gap: 12pt; }
+.cv-row > span:last-child { flex: none; text-align: right; }
+.cv-sheet b { font-weight: 600; }
+.cv-sheet :where(ul) { list-style: disc; margin: 1pt 0 0; padding-left: 16pt; }
+.cv-sheet li { margin: 0 0 1pt; }
+.cv-sheet li::marker { font-size: 8pt; }
+.cv-sheet .cv-flat { list-style: none; padding-left: 0; }
+.cv-sheet .cv-flat li { margin-bottom: 3.5pt; }
+@media (max-width: 760px) {
+  .cv-sheet { padding: 24px 18px; font-size: 10pt; }
+  .cv-row { flex-direction: column; gap: 0; }
+  .cv-row > span:last-child { text-align: left; }
+}
+@page { size: A4; margin: 15mm 17mm 14mm 17mm; }
+@media print {
+  html:has(.ns-resume), body:has(.ns-resume), .ns-resume { background: #fff; }
+  .cv-screen-only { display: none; }
+  .cv-sheet { width: auto; margin: 0; padding: 0; box-shadow: none; }
+  .cv-row { flex-direction: row; }
+}
