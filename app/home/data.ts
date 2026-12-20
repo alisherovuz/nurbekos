@@ -41,6 +41,8 @@ export const ui = {
     'Odamlar o‘zi topib keladigan mahsulotlar quraman. Archa’ni reklamaga bir so‘m ham sarflamasdan 10 kunda 6 million kishi o‘ynadi. EduGrants bitta Telegram kanaldan 300 000+ talabaga yetdi. 18 yoshdaman, Namangandanman, Toshkentdagi British Management University’da o‘qiyman.'),
   storyOpen: t('Read how it started', 'Qanday boshlanganini o‘qish'),
   storyClose: t('Close the story', 'Hikoyani yopish'),
+  storyTitle: t('How it started', 'Qanday boshlangan'),
+  storySub: t('Four moments, in my own words.', 'To‘rt lahza, o‘z so‘zlarim bilan.'),
   introCaption: t('On stage. I talk a lot about shipping small things fast.', 'Sahnada. Kichik narsalarni tez chiqarish haqida ko‘p gapiraman.'),
   workTitle: t('Things I built', 'Men qurgan narsalar'),
   workSub: t('Every number links to its proof. Click one.', 'Har bir raqam o‘z isbotiga olib boradi. Bosib ko‘ring.'),
@@ -79,17 +81,18 @@ export const ui = {
 };
 
 // The origin story, in his words. Shown in the intro when opened.
-export const story: {label: T; text: T}[] = [
-  {label: t('The missing wire', 'Uzilgan sim'), text: t(
+export type Chapter = {label: T; mark: T; text: T; img: string; caption: T; painted?: boolean};
+export const story: Chapter[] = [
+  {label: t('The missing wire', 'Uzilgan sim'), mark: t('every small thing matters', 'har bir mayda narsa muhim'), img: `${M}/site/story-dvd.webp`, caption: t('Our DVD player. One loose wire.', 'Bizning DVD pleyer. Bitta bo‘shagan sim.'), painted: true, text: t(
     'As a kid I took everything apart. A radio. A printer. An old computer. One day, our DVD player. When I put it back together, nothing happened. One tiny wire was loose. I fixed it, the red light came on, and I got it: every small thing matters. My parents thought I was wasting my time. I was learning.',
     'Bolaligimda hamma narsani ochib ko‘rardim. Radio. Printer. Eski kompyuter. Bir kuni DVD pleyerimizni. Qayta yig‘ganimda hech narsa bo‘lmadi. Bitta kichkina sim chiqib qolgan ekan. Uni tuzatdim, qizil chiroq yondi va tushundim: har bir mayda narsa muhim. Ota-onam vaqtimni behuda sarflayapman deb o‘ylashardi. Men esa o‘rganayotgan edim.')},
-  {label: t('Age 6', '6 yosh'), text: t(
+  {label: t('Age 6', '6 yosh'), mark: t('I honestly thought “code” meant cheat codes', '“kod” deganda chit-kodlarni tushunardim'), img: `${M}/site/story-crt.webp`, caption: t('Windows XP, on a screen like this.', 'Windows XP, shunday ekranda.'), painted: true, text: t(
     'My dad gave me my first computer. Windows XP. My friends came over to play GTA, and for a long time I honestly thought “code” meant cheat codes. Soon I was the one teachers and neighbours in our village called when something didn’t work. Then YouTube taught me “Hello World”, and I never really stopped.',
     'Dadam menga birinchi kompyuterimni sovg‘a qildi. Windows XP. Do‘stlarim GTA o‘ynagani kelishardi, men esa uzoq vaqt “kod” deganda chit-kodlarni tushunardim. Ko‘p o‘tmay qishlog‘imizda biror narsa ishlamay qolsa, o‘qituvchilar va qo‘shnilar menga qo‘ng‘iroq qiladigan bo‘ldi. Keyin YouTube menga “Hello World”ni o‘rgatdi va shundan beri to‘xtamadim.')},
-  {label: t('“You need experience”', '“Tajriba kerak”'), text: t(
+  {label: t('“You need experience”', '“Tajriba kerak”'), mark: t('So we built the thing we needed', 'o‘zimizga kerak narsani o‘zimiz qurdik'), img: `${M}/projects/lumora/02-competition-session.webp`, caption: t('Lumora: students solving a real company case.', 'Lumora: talabalar haqiqiy kompaniya keysini yechmoqda.'), text: t(
     'My friends and I looked everywhere for internships and heard the same answer every time. So we built the thing we needed: Lumora, where students solve real company cases. Before that, a Telegram channel sharing scholarships in Uzbek, which slowly became EduGrants. At one camp, a quiet ninth-grader couldn’t read basic Python on day one. A week later, he proudly showed me his first project. That’s why I do all this.',
     'Do‘stlarim bilan hamma joydan amaliyot qidirdik va har safar bir xil javob eshitdik. Shunda o‘zimizga kerak narsani o‘zimiz qurdik: talabalar haqiqiy kompaniya keyslarini yechadigan Lumora. Undan oldin grantlar haqida o‘zbek tilida yozadigan Telegram kanal ochgandim, u asta-sekin EduGrants’ga aylandi. Bir lagerda 9-sinfdagi kamgap bola birinchi kuni oddiy Python kodini o‘qiy olmasdi. Bir haftadan keyin u menga birinchi loyihasini faxr bilan ko‘rsatdi. Shuning uchun bularning barchasini qilaman.')},
-  {label: t('Now', 'Hozir'), text: t(
+  {label: t('Now', 'Hozir'), mark: t('build stuff that fixes real problems at home', 'o‘z yurtidagi haqiqiy muammolarni hal qiladigan narsalar qursin'), img: `${M}/experiences-and-events/team-photos/02-team-work-session.webp`, caption: t('The garage. Not a real garage.', 'Garaj. Haqiqiy garaj emas.'), text: t(
     'I study at British Management University and build with my team from a garage. Not a real garage: a house in a regular mahalla, with a little shop inside where there’s no seller. You pay by card and take what you need. Next I want students here to actually meet mentors, investors and founders from abroad, and build stuff that fixes real problems at home.',
     'British Management University’da o‘qiyman va jamoam bilan garajda ishlaymiz. Haqiqiy garaj emas: oddiy mahalladagi uy, ichida sotuvchisi yo‘q kichik do‘kon bor. Kartaga pul o‘tkazasiz va keragini olasiz. Keyingi maqsadim: bu yerdagi talabalar chet eldagi mentorlar, investorlar va asoschilar bilan haqiqatan uchrashsin va o‘z yurtidagi haqiqiy muammolarni hal qiladigan narsalar qursin.')},
 ];
@@ -123,7 +126,7 @@ export const featured: Featured[] = [
     receipts: [
       // TODO(Nurbek): add the post that shows 300K+ (edugrants.uz itself says 20,000+ users).
       {label: t('The 100M so‘m grant', '100 million so‘mlik grant'), href: TG(3068)},
-      {label: t('The team’s results', 'Jamoa natijalari'), href: TG(2912)},
+      {label: t('The team, at top-100 universities', 'Jamoa: top-100 universitetlarda'), href: 'https://t.me/edugrandsuz/3690'},
     ],
   },
   {
@@ -185,6 +188,35 @@ export const collection: Item[] = [
   {year: 2023.3, when: '2023', name: 'Kelajak Yoshlari', kind: 'awards', ring: t('Full scholarship', 'To‘liq grant'), note: t('From 1,500+ applicants', '1 500+ nomzoddan')},
 ];
 
+// The picture next to each item in "Everything else": its real logo, or a drawn icon.
+export type Icon = 'trophy' | 'bolt' | 'coin' | 'cap' | 'star' | 'medal' | 'rocket' | 'chat';
+export const itemArt: Record<string, {logo: string} | {icon: Icon}> = {
+  'President Tech Award': {icon: 'trophy'},
+  'Archa': {logo: `${M}/site/archa.svg`},
+  'Hackathon in Namangan': {icon: 'bolt'},
+  'INNO Technopark': {logo: `${M}/site/inno.png`},
+  'BMU AI Club': {logo: `${M}/site/bmu.png`},
+  'Empira': {logo: `${M}/site/empira.png`},
+  'National AI Hackathon': {icon: 'bolt'},
+  'Atlon.uz': {logo: `${M}/site/atlon.png`},
+  '100M so‘m government grant': {icon: 'coin'},
+  'Mirzo Ulug‘bek Vorislari': {icon: 'medal'},
+  'Startup Ambassadors': {logo: `${M}/site/startup-ambassadors.png`},
+  'StartUpper': {icon: 'chat'},
+  'Lumora': {logo: `${M}/site/lumora.png`},
+  'IT Park Startup Day': {icon: 'trophy'},
+  'LaunchX': {icon: 'rocket'},
+  'NYU Abu Dhabi': {icon: 'cap'},
+  'MentorGo': {logo: `${M}/site/mentorgo.png`},
+  'New Uzbekistan University': {logo: `${M}/site/newuu.png`},
+  'Business Championship': {icon: 'trophy'},
+  'Digital Generation Uzbekistan': {logo: `${M}/site/digital-generation.png`},
+  'Hackathons': {icon: 'bolt'},
+  'EduGrants': {logo: `${M}/site/edugrants.png`},
+  'Top 100 Students of Uzbekistan': {icon: 'star'},
+  'Kelajak Yoshlari': {icon: 'cap'},
+};
+
 export type Moment = {src: string; caption: T; tall?: boolean};
 
 export const moments: Moment[] = [
@@ -200,11 +232,11 @@ export const moments: Moment[] = [
   {src: `${M}/experiences-and-events/hackathons/02-prize-photo.webp`, caption: t('Another hackathon, another cheque.', 'Yana bir xakaton, yana bir sertifikat.'), tall: true},
 ];
 
-export const talks: {name: T; where: T; when: string}[] = [
-  {name: t('From Idea to Architecture: is your idea good?', 'G‘oyadan arxitekturagacha: g‘oyangiz yaxshimi?'), where: t('NIS AI School, Namangan', 'NIS AI School, Namangan'), when: '2026'},
-  {name: t('AI and no-code for students', 'O‘quvchilar uchun AI va no-code'), where: t('Digital Generation Uzbekistan · 4 national camps, 350+ students', 'Digital Generation Uzbekistan · 4 milliy lager, 350+ o‘quvchi'), when: '2024 – now'},
-  {name: t('Weekly build sessions', 'Haftalik qurish mashg‘ulotlari'), where: t('BMU AI Club, Tashkent', 'BMU AI Club, Toshkent'), when: '2026'},
-  {name: t('EduCast: 20+ interviews with scholarship winners', 'EduCast: grant g‘oliblari bilan 20+ suhbat'), where: t('EduGrants', 'EduGrants'), when: '2023 – now'},
+export const talks: {name: T; where: T; when: string; img?: string; logo?: string}[] = [
+  {name: t('From Idea to Architecture: is your idea good?', 'G‘oyadan arxitekturagacha: g‘oyangiz yaxshimi?'), where: t('NIS AI School, Namangan', 'NIS AI School, Namangan'), when: '2026', img: `${M}/experiences-and-events/school-events/02-from-idea-to-architecture-talk.webp`},
+  {name: t('AI and no-code for students', 'O‘quvchilar uchun AI va no-code'), where: t('Digital Generation Uzbekistan · 4 national camps, 350+ students', 'Digital Generation Uzbekistan · 4 milliy lager, 350+ o‘quvchi'), when: '2024 – now', img: `${M}/experiences-and-events/digital-generation-uzbekistan/06-classroom-session.webp`},
+  {name: t('Weekly build sessions', 'Haftalik qurish mashg‘ulotlari'), where: t('BMU AI Club, Tashkent', 'BMU AI Club, Toshkent'), when: '2026', logo: `${M}/site/bmu.png`},
+  {name: t('EduCast: 20+ interviews with scholarship winners', 'EduCast: grant g‘oliblari bilan 20+ suhbat'), where: t('EduGrants', 'EduGrants'), when: '2023 – now', logo: `${M}/site/edugrants.png`},
 ];
 
 export const speakingTopics: T[] = [

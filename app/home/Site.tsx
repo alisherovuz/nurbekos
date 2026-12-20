@@ -2,7 +2,7 @@
 
 import {useEffect, useMemo, useRef, useState} from 'react';
 import {track} from '../desktop/track';
-import {asks, collection, featured, moments, person, speakingTopics, story, talks, tr, ui, type Item, type Kind, type Lang} from './data';
+import {asks, collection, featured, itemArt, moments, person, speakingTopics, story, talks, tr, ui, type Icon, type Item, type Kind, type Lang} from './data';
 
 /* Icons: one authored set, 1.75 stroke. */
 const Arrow = ({d = 'ne'}: {d?: 'ne' | 'down' | 'up' | 'right'}) => {
@@ -31,6 +31,36 @@ function useScrolled(px: number) {
     return () => window.removeEventListener('scroll', f);
   }, [px]);
   return on;
+}
+
+// Drawn icons, one stroke weight, for items without a logo and for speaking topics.
+type Glyph = Icon | 'cpu' | 'pin';
+const GLYPHS: Record<Glyph, React.ReactNode> = {
+  trophy: <><path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M8 6H5.5a2.5 2.5 0 0 0 2.6 3.6M16 6h2.5a2.5 2.5 0 0 1-2.6 3.6"/><path d="M12 13v4M8.5 20h7M10 17h4"/></>,
+  bolt: <path d="M13.5 3 5 13.5h6.2L10.5 21 19 10.5h-6.2z"/>,
+  coin: <><circle cx="12" cy="12" r="8.5"/><path d="M14.6 9.2c-.5-.8-1.5-1.3-2.6-1.3-1.5 0-2.6.8-2.6 2s1.1 1.7 2.6 2.1c1.6.4 2.7.9 2.7 2.2s-1.2 2-2.7 2c-1.2 0-2.2-.5-2.7-1.4M12 6.4v1.5M12 16.2v1.4"/></>,
+  cap: <><path d="M2.5 9 12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.6c0 1.4 2.5 2.9 5.5 2.9s5.5-1.5 5.5-2.9V11M21.5 9v5"/></>,
+  star: <path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/>,
+  medal: <><circle cx="12" cy="15" r="5"/><path d="M8.6 11.3 6 3.5h4l2 5 2-5h4l-2.6 7.8M12 13v4"/></>,
+  rocket: <><path d="M12 3c3 2.2 4.6 5.4 4.6 9.2L15 16H9l-1.6-3.8C7.4 8.4 9 5.2 12 3z"/><circle cx="12" cy="10" r="1.6"/><path d="M9 16l-1.8 4 3-1.2M15 16l1.8 4-3-1.2"/></>,
+  chat: <path d="M4.5 5h15v10.5H10L5.5 19.5v-4h-1z"/>,
+  cpu: <><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3.5V7M14 3.5V7M10 17v3.5M14 17v3.5M3.5 10H7M3.5 14H7M17 10h3.5M17 14h3.5"/></>,
+  pin: <><path d="M12 21s-6.5-5.8-6.5-10.6a6.5 6.5 0 0 1 13 0C18.5 15.2 12 21 12 21z"/><circle cx="12" cy="10.3" r="2.3"/></>,
+};
+function Glyph({name}: {name: Glyph}) {
+  return <svg className="ns-glyph" viewBox="0 0 24 24" aria-hidden="true">{GLYPHS[name]}</svg>;
+}
+/** A logo tile, or a drawn icon tile when there is no logo. */
+function Tile({name, red}: {name: string; red?: boolean}) {
+  const art = itemArt[name];
+  if (art && 'logo' in art) return <span className="ns-tile is-logo"><img src={art.logo} alt="" loading="lazy"/></span>;
+  return <span className={`ns-tile${red ? ' is-red' : ''}`}><Glyph name={art && 'icon' in art ? art.icon : 'star'}/></span>;
+}
+/** Wraps the one key phrase of a text in a hand-drawn red underline. */
+function Marked({text, mark}: {text: string; mark: string}) {
+  const i = text.indexOf(mark);
+  if (i < 0) return <>{text}</>;
+  return <>{text.slice(0, i)}<mark className="ns-mark">{mark}</mark>{text.slice(i + mark.length)}</>;
 }
 
 function Nav({lang}: {lang: Lang}) {
@@ -124,13 +154,15 @@ function Wire() {
     const el = ref.current;
     const host = el?.parentElement;
     if (!el || !host) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { el.style.setProperty('--w', '1'); el.classList.add('is-on'); return; }
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { el.style.setProperty('--w', '1'); el.classList.add('is-on'); host.querySelectorAll('.ns-node').forEach(n => n.classList.add('is-on')); return; }
     let raf = 0;
     const set = () => {
       raf = 0;
       const r = host.getBoundingClientRect();
       const p = Math.min(1, Math.max(0, (window.innerHeight * 0.72 - r.top) / r.height));
       el.style.setProperty('--w', p.toFixed(4));
+      const tip = window.innerHeight * 0.72;
+      host.querySelectorAll<HTMLElement>('.ns-node').forEach(n => n.classList.toggle('is-on', n.getBoundingClientRect().top < tip));
       const on = p > 0.985;
       el.classList.toggle('is-on', on);
     };
@@ -151,7 +183,6 @@ function Wire() {
 }
 
 function Intro({lang}: {lang: Lang}) {
-  const [open, setOpen] = useState(false);
   return (
     <section id="about" className="ns-paper ns-sec ns-has-wire">
       <Wire/>
@@ -159,21 +190,29 @@ function Intro({lang}: {lang: Lang}) {
         <div className="ns-intro-text">
           <h2 className="ns-h2">{tr(ui.introTitle, lang)}</h2>
           <p className="ns-lead">{tr(ui.introLead, lang)}</p>
-          <button type="button" className="ns-btn-line" aria-expanded={open} aria-controls="story" onClick={() => { setOpen(!open); if (!open) track('click', {path: '/', target: 'story:open'}); }}>
-            {tr(open ? ui.storyClose : ui.storyOpen, lang)} <Arrow d={open ? 'up' : 'down'}/>
-          </button>
         </div>
         <figure className="ns-intro-photo">
           <img src="/media/site/about-stage.webp" alt={lang === 'en' ? 'Nurbek speaking on stage' : 'Nurbek sahnada'} loading="lazy"/>
           <figcaption className="ns-hand">{tr(ui.introCaption, lang)}</figcaption>
         </figure>
       </div>
-      <div id="story" className={`ns-wrap ns-story${open ? ' is-open' : ''}`} hidden={!open}>
-        <ol>
-          {story.map(s => (
-            <li key={s.label.en}>
-              <h3>{tr(s.label, lang)}</h3>
-              <p>{tr(s.text, lang)}</p>
+      <div id="story" className="ns-wrap ns-chapters-wrap">
+        <div className="ns-head">
+          <h2 className="ns-h2">{tr(ui.storyTitle, lang)}</h2>
+          <p className="ns-sub">{tr(ui.storySub, lang)}</p>
+        </div>
+        <ol className="ns-chapters">
+          {story.map((c, i) => (
+            <li key={c.label.en} className={`ns-ch${i % 2 ? ' is-flip' : ''}`}>
+              <span className="ns-node" aria-hidden="true"/>
+              <div className="ns-ch-text">
+                <h3 className="ns-ch-h">{tr(c.label, lang)}</h3>
+                <p className="ns-ch-body"><Marked text={tr(c.text, lang)} mark={tr(c.mark, lang)}/></p>
+              </div>
+              <figure className="ns-ch-fig">
+                <img src={c.img} loading="lazy" alt={(c.painted ? (lang === 'en' ? 'Painting: ' : 'Rasm: ') : '') + tr(c.caption, lang)}/>
+                <figcaption className="ns-hand">{tr(c.caption, lang)}</figcaption>
+              </figure>
             </li>
           ))}
         </ol>
@@ -284,6 +323,8 @@ function Everything({lang}: {lang: Lang}) {
               <ul className="ns-items">
                 {items.map(c => (
                   <li key={c.name} className="ns-item">
+                    <Tile name={c.name} red={c.kind === 'awards'}/>
+                    <div className="ns-item-main">
                     <div className="ns-item-top">
                       {c.href
                         ? <a className="ns-item-name" href={c.href} target="_blank" rel="noopener">{c.name} <Arrow/></a>
@@ -298,6 +339,7 @@ function Everything({lang}: {lang: Lang}) {
                           <Camera/> {tr(ui.photos, lang)}
                         </button>
                       )}
+                    </div>
                     </div>
                   </li>
                 ))}
@@ -336,6 +378,8 @@ function Moments({lang}: {lang: Lang}) {
   );
 }
 
+const TOPIC_GLYPHS: Glyph[] = ['rocket', 'cpu', 'pin', 'bolt'];
+
 function Speaking({lang}: {lang: Lang}) {
   return (
     <section id="speaking" className="ns-paper ns-sec ns-sec-top0">
@@ -348,19 +392,21 @@ function Speaking({lang}: {lang: Lang}) {
           <ul className="ns-talks">
             {talks.map(x => (
               <li key={x.name.en}>
-                <span className="ns-talk-when">{x.when}</span>
-                <span><b>{tr(x.name, lang)}</b><span className="ns-talk-where">{tr(x.where, lang)}</span></span>
+                <span className={`ns-talk-pic${x.img ? '' : ' is-logo'}`}><img src={x.img || x.logo} alt="" loading="lazy"/></span>
+                <span className="ns-talk-text">
+                  <span className="ns-talk-when">{x.when}</span>
+                  <b>{tr(x.name, lang)}</b>
+                  <span className="ns-talk-where">{tr(x.where, lang)}</span>
+                </span>
               </li>
             ))}
           </ul>
           <div className="ns-speak-side">
             <h3 className="ns-h3">{tr(ui.topicsTitle, lang)}</h3>
-            <ul className="ns-topics">{speakingTopics.map(s => <li key={s.en}>{tr(s, lang)}</li>)}</ul>
-            <a className="ns-press" href="/press" onClick={() => track('click', {path: '/', target: 'press'})}>
-              <b>{tr(ui.pressTitle, lang)}</b>
-              <span>{tr(ui.pressText, lang)}</span>
-              <span className="ns-press-go">{tr(ui.pressOpen, lang)} <Arrow d="right"/></span>
-            </a>
+            <ul className="ns-topics">
+              {speakingTopics.map((s, i) => <li key={s.en}><span className="ns-tile is-red"><Glyph name={TOPIC_GLYPHS[i % 4]}/></span><span>{tr(s, lang)}</span></li>)}
+            </ul>
+            <a className="ns-btn-wire" href="#ask" onClick={() => track('click', {path: '/', target: 'speak:invite'})}>{lang === 'en' ? 'Invite me to speak' : 'Chiqishga taklif qilish'} <Arrow d="down"/></a>
           </div>
         </div>
       </div>
@@ -390,7 +436,7 @@ function Ask({lang}: {lang: Lang}) {
   }
   const cur = q === null ? null : asks[q];
   return (
-    <section id="ask" className="ns-night ns-sec">
+    <section id="ask" className="ns-paper2 ns-sec">
       <div className="ns-wrap ns-ask">
         <div>
           <h2 className="ns-h2 ns-h2-big">{tr(ui.askTitle, lang)}</h2>

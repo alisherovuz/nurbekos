@@ -16,7 +16,7 @@ Night and paper. The page opens at night on a painted workbench (a boy alone fix
 
 ## Components
 - **Hero:** sticky painted scene (`hero.webp`, `hero-m.webp` under 700px). Scroll zooms the image and brings in the second line.
-- **The wire:** a red wire fades in from the scene in the hero's lower-left, loops, and drops off the screen with a light pulse running down it ("follow the wire"). It continues at the same x (`--wx`) through the intro, draws itself with scroll, and ends in a red light that comes on at "Things I built". Reduced motion: drawn and lit, no pulse.
+- **The wire:** a red wire fades in from the scene in the hero's lower-left, loops, and drops off the screen with a light pulse running down it ("follow the wire"). It continues at the same x (the middle of the page margin) through the intro, draws itself with scroll, and ends in a red light that comes on at "Things I built". Reduced motion: drawn and lit, no pulse.
 - **Featured row:** live screenshot, name, role, one big number with its label, a line, then "Proof" links.
 - **Collection:** grouped by year, filter chips, hand-drawn red ellipse around award results.
 - **Polaroid:** white frame, slight tilt, hand caption.

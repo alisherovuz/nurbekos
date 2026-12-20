@@ -36,7 +36,6 @@ export default async function ForProgram({params}: Props) {
         <div className="ns-actions">
           <TrackedLink className="ns-btn-wire" href="/cv" path={path} target="for:cv">Download my CV (PDF)</TrackedLink>
           <TrackedLink className="ns-btn-line" href="/" path={path} target="for:site">The full story</TrackedLink>
-          <TrackedLink className="ns-btn-line" href="/press" path={path} target="for:press">Press kit</TrackedLink>
         </div>
 
         <section className="ns-block" aria-labelledby="proof">

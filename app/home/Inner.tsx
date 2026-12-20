@@ -78,7 +78,6 @@ export function PageTop({path}: {path: string}) {
       <a href="/" className="ns-brand">Nurbek Alisherov</a>
       <nav aria-label="Main">
         <a href="/#work">Work</a>
-        <a href="/press" aria-current={path === '/press' ? 'page' : undefined}>Press kit</a>
         <a href="/resume" aria-current={path === '/resume' ? 'page' : undefined}>CV</a>
       </nav>
     </header>
