@@ -3,7 +3,7 @@
 const M = '/media/site';
 
 export const stats = [
-  {to: 4, prefix: '', suffix: 'M+', decimals: 1, label: 'people played Archa. Sold it after 10 days'},
+  {to: 6, prefix: '', suffix: 'M+', decimals: 1, label: 'people played Archa. Sold it after 10 days'},
   {to: 300, prefix: '', suffix: 'K+', decimals: 0, label: 'students use EduGrants across Central Asia'},
   {to: 1, prefix: '$', suffix: 'M+', decimals: 1, label: 'in scholarships won through MentorGo'},
 ];
@@ -29,9 +29,9 @@ export type Work = {kind: 'started' | 'teams'; name: string; role: string; when:
 
 export const work: Work[] = [
   {kind: 'started', name: 'EduGrants', role: 'Founder & CEO', when: '2023 – now', logo: `${M}/edugrants.png`, url: 'https://edugrants.uz', text: 'Scholarships explained in Uzbek. Started as one Telegram channel, now one of the biggest education projects in Central Asia.', stat: '300K+ students'},
-  {kind: 'started', name: 'Empira', role: 'Co-Founder & CEO', when: '2026 – now', logo: `${M}/empira.png`, url: 'https://empira.uz', text: 'An AI lab for schools: textbook pages turn into 3D experiments, with a tutor that speaks Uzbek. Built in 72 hours at a hackathon. A few teachers already pay for it.', stat: 'Startup Garage resident'},
+  {kind: 'started', name: 'Empira', role: 'Co-Founder & CEO', when: '2026 – now', logo: `${M}/empira.png`, url: 'https://empira.uz', text: 'An AI lab for schools: textbook pages turn into 3D experiments, with a tutor that speaks Uzbek. Built in 72 hours at a hackathon. 30 teachers already pay for it.', stat: '30 paying teachers · Startup Garage resident'},
   {kind: 'started', name: 'MentorGo', role: 'Co-Founder & CTO', when: '2024 – now', logo: `${M}/mentorgo.png`, url: 'https://mentorgo.uz', text: 'Students meet mentors who already studied abroad. Just turned 2.', stat: '3,000+ users · 57 mentors'},
-  {kind: 'started', name: 'Archa', role: 'Creator', when: 'Nov – Dec 2026', logo: `${M}/archa.svg`, url: 'https://www.archa.site', text: 'A small New Year game: friends guess your answers, and whoever knows you best ends up at the top of your tree. The server went down tens of times the first night. Sold it after 10 days.', stat: '4M+ players · 0 so‘m spent on ads'},
+  {kind: 'started', name: 'Archa', role: 'Creator', when: 'Nov – Dec 2026', logo: `${M}/archa.svg`, url: 'https://www.archa.site', text: 'A small New Year game: friends guess your answers, and whoever knows you best ends up at the top of your tree. The server went down tens of times the first night. Sold it after 10 days.', stat: '6M+ players · 0 so‘m spent on ads'},
   {kind: 'teams', name: 'Atlon.uz', role: 'CTO', when: '2026 – now', logo: `${M}/atlon.png`, url: 'https://atlon.uz', text: 'Young people run real projects in their own cities. I do the tech.', stat: '500+ participants · 12 cities'},
   {kind: 'teams', name: 'Digital Generation Uzbekistan', role: 'AI Mentor', when: '2024 – now', logo: `${M}/digital-generation.png`, url: 'https://digitalgeneration.uz', text: 'I teach AI and no-code at national camps, also for students with disabilities and from small regions.', stat: '350+ students · 4 national camps'},
   {kind: 'started', name: 'Lumora', role: 'Co-Founder & Media Director', when: '2025', logo: `${M}/lumora.png`, text: 'A national IT case competition. Student teams get real company cases and defend working solutions.', stat: '15 competitions · 1,000+ students'},
@@ -42,6 +42,7 @@ export const work: Work[] = [
 ];
 
 export const awards = [
+  {name: 'President Tech Award · 3rd place', note: '$50K prize · Uzbekistan’s national tech startup award', year: '2026', photos: []},
   {name: '10+ hackathon wins', note: 'National and university hackathons', year: '2023–2026', photos: ['hk1', 'hk3', 'hk2', 'hk4']},
   {name: '100M UZS government grant', note: 'EduGrants · Specialized Schools Agency', year: '2026', photos: ['grant1', 'grant2']},
   {name: 'Mirzo Ulug‘bek Vorislari · Republic winner', note: 'Top 35 of 48,000+ applicants', year: '2026', photos: ['mirzo1', 'mirzo2']},

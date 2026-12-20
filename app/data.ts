@@ -88,7 +88,7 @@ export const profile: Profile = {
   focus: 'Artificial Intelligence · Education · Startups',
   education: 'British Management University, Tashkent — Foundation Year',
   photo: '/profile/nurbek-alisherov.jpg',
-  bio: 'I started EduGrants in 2023 as a Telegram channel sharing scholarships in Uzbek; it now reaches 50,000+ students. Since then I’ve co-founded a mentoring platform, an IT case competition and Empira, an AI lab for schools that won the National AI Hackathon. I study at British Management University in Tashkent and work with small teams that ship fast.',
+  bio: 'I started EduGrants in 2023 as a Telegram channel sharing scholarships in Uzbek; it now reaches 300,000+ students. Since then I’ve co-founded a mentoring platform, an IT case competition and Empira, an AI lab for schools that won the National AI Hackathon. I study at British Management University in Tashkent and work with small teams that ship fast.',
   computerName: 'NURBEK-XP',
   workgroup: 'BUILDERS',
   now: [
@@ -123,7 +123,7 @@ export const projects: Project[] = [
     coverTone: 'blue',
     logo: '/media/projects/edugrands/logo.webp',
     description: 'A scholarship-discovery platform helping students in Uzbekistan find verified international opportunities.',
-    detail: 'It started as a Telegram channel sharing scholarships in Uzbek. It grew into a web platform, a community and the EduCast interview series, and now reaches 50,000+ students. An AI agent I built turns opportunity pages into ready-to-post announcements for the team.',
+    detail: 'It started as a Telegram channel sharing scholarships in Uzbek. It grew into a web platform, a community and the EduCast interview series, and now reaches 300,000+ students. An AI agent I built turns opportunity pages into ready-to-post announcements for the team.',
     tech: 'Telegram community · Web platform · AI agents · Partnerships',
     metrics: [
       {value: '50K+', label: 'students reached'},
@@ -335,7 +335,7 @@ export const experiences: Experience[] = [
     website: 'https://edugrants.uz',
     logo: '/media/projects/edugrands/logo.webp',
     description: 'Founded and scaled a scholarship-discovery platform and community connecting young people with verified international opportunities.',
-    highlights: ['Grew a Telegram channel into a platform reaching 50,000+ students', 'Made $10,000+ from advertising and partnerships', 'Won a 100M UZS grant from the Specialized Schools Agency', 'Launched the EduCast interview series and nationwide scholarship marathons'],
+    highlights: ['Grew a Telegram channel into a platform reaching 300,000+ students', 'Made $10,000+ from advertising and partnerships', 'Won a 100M UZS grant from the Specialized Schools Agency', 'Launched the EduCast interview series and nationwide scholarship marathons'],
     relatedProject: 'EduGrants',
   },
   {
