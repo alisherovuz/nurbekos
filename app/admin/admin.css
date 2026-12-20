@@ -203,3 +203,5 @@ a.xp-button{text-decoration:none;display:inline-flex;align-items:center}
 .vis-session-head span{color:#5d6d82}
 .vis-session .feed{max-height:none;padding:0 8px}
 @media (max-width:760px){.inbox.vis{grid-template-columns:1fr;grid-template-rows:auto;height:auto}.vis .inbox-list ul{max-height:60vh}.vis-kpis{grid-template-columns:repeat(2,1fr)}.vis-search{margin-left:0;min-width:0;width:100%}}
+
+.prog-table{width:100%;border-collapse:collapse;font-size:12px}.prog-table th{text-align:left;color:#5a6b82;font-weight:600;padding:4px 8px;border-bottom:1px solid #e1e8f2}.prog-table td{padding:6px 8px;border-bottom:1px solid #f0f3f8}.prog-table a{color:#234e88}

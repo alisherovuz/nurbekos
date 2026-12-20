@@ -163,6 +163,7 @@ export async function getStats(days = 30) {
     opens: events.filter(e => e.type === 'open').length,
     cv: events.filter(e => e.type === 'cv').length,
     messages: events.filter(e => e.type === 'contact').length,
+    programs: events.filter(e => e.type === 'view' && e.path?.startsWith('/for/')).length,
   });
 
   const pages = new Map<string, number>();
@@ -175,10 +176,18 @@ export async function getStats(days = 30) {
   const languages = new Map<string, number>();
   const cities = new Map<string, number>();
   const clicks = new Map<string, number>();
+  const programs = new Map<string, {count: number; visitors: Set<string>; last: number; city?: string}>();
   const hours = Array.from({length: 24}, () => 0);
   const seenVisitor = new Set<string>();
 
   for (const e of all) {
+    if (e.type === 'view' && e.path?.startsWith('/for/')) {
+      const slug = e.path.slice(5);
+      const p = programs.get(slug) || {count: 0, visitors: new Set<string>(), last: 0};
+      p.count += 1; p.visitors.add(e.v);
+      if (e.t >= p.last) { p.last = e.t; p.city = e.city ? `${e.city}${e.countryName ? `, ${e.countryName}` : ''}` : e.countryName; }
+      programs.set(slug, p);
+    }
     if (e.type === 'view') {
       bump(pages, e.path || '/');
       bump(referrers, e.ref || 'Direct / unknown');
@@ -214,6 +223,7 @@ export async function getStats(days = 30) {
     hours,
     topPages: top(pages),
     topWindows: top(windows, 10),
+    programs: [...programs.entries()].sort((a, b) => b[1].last - a[1].last).map(([slug, p]) => ({slug, count: p.count, visitors: p.visitors.size, last: p.last, city: p.city})),
     referrers: top(referrers),
     devices: top(devices),
     browsers: top(browsers),

@@ -4,6 +4,7 @@ import {type FormEvent, type ReactNode, useCallback, useEffect, useMemo, useStat
 import type {Stats, VisitorSession, VisitorSummary} from '@/lib/analytics';
 import type {Message} from '@/lib/messages';
 import type {Metric, SiteContent} from '../data';
+import {featured, programs as PROGRAMS} from '../home/data';
 
 type Section = 'dashboard' | 'visitors' | 'messages' | 'content' | 'setup';
 type Owner = {name: string; photo: string};
@@ -81,7 +82,7 @@ function ControlPanel({owner, telegramConnected, onSignOut}: {owner: Owner; tele
   useEffect(() => {
     const fromHash = window.location.hash.replace('#', '') as Section;
     const base = fromHash.split('/')[0] as Section;
-    if (['dashboard', 'visitors', 'messages', 'content', 'setup'].includes(base)) setSection(base);
+    if (['dashboard', 'visitors', 'messages', 'setup'].includes(base)) setSection(base);
   }, []);
 
   function go(next: Section) {
@@ -98,7 +99,6 @@ function ControlPanel({owner, telegramConnected, onSignOut}: {owner: Owner; tele
     {id: 'dashboard', label: 'Dashboard', icon: `${I}/views.svg`},
     {id: 'visitors', label: 'Visitors', icon: `${I}/User.svg`},
     {id: 'messages', label: 'Messages', icon: `${I}/mail.svg`, badge: unread},
-    {id: 'content', label: 'Edit site content', icon: `${I}/notepad.svg`},
     {id: 'setup', label: 'Setup & help', icon: `${I}/properties.svg`},
   ];
   const titles: Record<Section, string> = {dashboard: 'Dashboard', visitors: 'Visitors', messages: 'Messages', content: 'Site content', setup: 'Setup & help'};
@@ -106,7 +106,7 @@ function ControlPanel({owner, telegramConnected, onSignOut}: {owner: Owner; tele
   return (
     <div className="cp">
       <header className="cp-titlebar">
-        <span><img src={`${I}/my-computer.svg`} alt="" width={18} height={18}/>Control Panel — nurbekOS</span>
+        <span><img src={`${I}/my-computer.svg`} alt="" width={18} height={18}/>Control Panel — alisherov.com</span>
         <span className="cp-title-actions"><a href="/" target="_blank" rel="noopener noreferrer">View site ↗</a><button type="button" onClick={signOut}>Sign out</button></span>
       </header>
       <div className="cp-body">
@@ -156,15 +156,34 @@ function timeAgo(t: number) {
 }
 
 const PAGE_LABELS: Record<string, string> = {
-  '/': 'Desktop (home)', '/projects': 'My Projects', '/experience': 'Work Experience', '/achievements': 'Achievements', '/about': 'My Computer (about)',
-  '/contact': 'Contact', '/pictures': 'My Pictures', '/games': 'Games', '/documents': 'My Documents', '/archive': 'Archive', '/welcome': 'Start Here',
-  '/search': 'Search', '/terminal': 'Terminal', '/run': 'Run…', '/badges': 'NurbekOS Achievements', '/browser': 'In-site browser',
+  '/': 'Home (English)', '/uz': 'Home (Uzbek)', '/resume': 'CV page', '/cv': 'CV download', '/contact': 'Contact form',
 };
+const SECTION_LABELS: Record<string, string> = {
+  'section:about': '1 · Intro and story', 'section:work': '2 · Things I built', 'section:everything': '3 · Everything else',
+  'section:moments': '4 · Moments (photos)', 'section:ask': '5 · Ask me / contact',
+};
+const programName = (slug: string) => PROGRAMS.find(p => p.slug === slug)?.name || slug;
+const projectName = (id: string) => featured.find(f => f.id === id)?.name || id;
 function pageLabel(path: string) {
   if (PAGE_LABELS[path]) return PAGE_LABELS[path];
-  if (path.startsWith('/projects/')) return `Project · ${path.slice(10)}`;
-  if (path.startsWith('/experience/')) return `Experience · ${path.slice(12)}`;
+  if (SECTION_LABELS[path]) return SECTION_LABELS[path];
+  if (path.startsWith('/for/')) return `Program page · ${programName(path.slice(5))}`;
   return path;
+}
+/** Turns a recorded click target ("receipt:archa") into words. */
+function clickLabel(target = '') {
+  const [kind, ...rest] = target.split(':');
+  const v = rest.join(':');
+  switch (kind) {
+    case 'receipt': return `Proof link · ${projectName(v)}`;
+    case 'work': return `Opened the site · ${projectName(v)}`;
+    case 'story': return `Story · read chapter ${v}`;
+    case 'photos': return `Photos · ${v}`;
+    case 'ask': return `Tapped a question · #${Number(v) + 1}`;
+    case 'nav': return v === 'cv' ? 'CV (menu)' : `Menu · ${v}`;
+    case 'program': return 'Program page · sent a message';
+    default: return target;
+  }
 }
 
 const LANGS: Record<string, string> = {en: 'English', ru: 'Russian', uz: 'Uzbek', tr: 'Turkish', kk: 'Kazakh', de: 'German', ko: 'Korean', zh: 'Chinese', ar: 'Arabic', fr: 'French', es: 'Spanish', tg: 'Tajik', ky: 'Kyrgyz'};
@@ -205,6 +224,7 @@ function Dashboard({onUnread, onOpenMessages, onOpenVisitor}: {onUnread: (n: num
 
   const range = days === 7 ? stats.week : stats.month;
   const empty = stats.month.views === 0 && stats.month.opens === 0;
+  const reach = Object.keys(SECTION_LABELS).map(k => ({label: SECTION_LABELS[k], count: stats.topWindows.find(r => r.key === k)?.count || 0})).filter(r => r.count > 0);
 
   return (
     <div className="dash">
@@ -223,20 +243,31 @@ function Dashboard({onUnread, onOpenMessages, onOpenVisitor}: {onUnread: (n: num
         <Kpi label="Visitors today" value={stats.today.visitors} sub={`${fmt(stats.today.views)} page views`}/>
         <Kpi label="Visitors · 7 days" value={stats.week.visitors} sub={`${fmt(stats.week.views)} page views`}/>
         <Kpi label={`Visitors · ${days} days`} value={stats.month.visitors} sub={`${fmt(stats.month.views)} page views`}/>
-        <Kpi label="Windows opened" value={range.opens} sub={days === 7 ? 'last 7 days' : `last ${days} days`}/>
+        <Kpi label="Program pages opened" value={range.programs} sub={days === 7 ? 'last 7 days' : `last ${days} days`}/>
         <Kpi label="CV downloads" value={range.cv} sub={days === 7 ? 'last 7 days' : `last ${days} days`}/>
         <Kpi label="Messages" value={range.messages} sub={stats.unread ? `${stats.unread} unread` : 'all read'} onClick={onOpenMessages}/>
       </div>
+
+      <Panel title="Program pages (alisherov.com/for/…)">
+        {stats.programs.length === 0 ? <p className="muted">Nobody has opened a program page yet. Each page is listed here the first time someone opens it.</p> : (
+          <table className="prog-table">
+            <thead><tr><th>Program</th><th>Opens</th><th>People</th><th>Last opened</th><th>From</th></tr></thead>
+            <tbody>{stats.programs.map(p => (
+              <tr key={p.slug}><td><a href={`/for/${p.slug}`} target="_blank" rel="noopener noreferrer">{programName(p.slug)}</a></td><td>{fmt(p.count)}</td><td>{fmt(p.visitors)}</td><td>{timeAgo(p.last)}</td><td>{p.city || '—'}</td></tr>
+            ))}</tbody>
+          </table>
+        )}
+      </Panel>
 
       <Panel title={`Visitors per day · last ${days} days`}>
         <TrafficChart series={stats.series}/>
       </Panel>
 
       <div className="dash-grid">
-        <Panel title="Most opened windows"><BarList rows={stats.topWindows.map(r => ({label: pageLabel(r.key), count: r.count}))} empty="No windows opened yet."/></Panel>
+        <Panel title="How far people scroll"><BarList rows={reach} empty="No scroll data yet. It starts with visits after this update."/></Panel>
         <Panel title="Where visitors come from"><BarList rows={stats.referrers.map(r => ({label: r.key, count: r.count}))} empty="No referrers yet."/></Panel>
         <Panel title="Landing pages"><BarList rows={stats.topPages.map(r => ({label: pageLabel(r.key), count: r.count}))} empty="No page views yet."/></Panel>
-        <Panel title="Clicks to your links"><BarList rows={stats.clicks.map(r => ({label: r.key, count: r.count}))} empty="No outbound clicks yet."/></Panel>
+        <Panel title="What people click"><BarList rows={stats.clicks.map(r => ({label: r.key === 'CV download' ? r.key : clickLabel(r.key), count: r.count}))} empty="No clicks yet."/></Panel>
         <Panel title="Devices"><BarList rows={stats.devices.map(r => ({label: r.key[0].toUpperCase() + r.key.slice(1), count: r.count}))} empty="—"/></Panel>
         <Panel title="Browsers & systems"><BarList rows={[...stats.browsers, ...stats.systems].map(r => ({label: r.key, count: r.count}))} empty="—"/></Panel>
         <Panel title="Visitor languages"><BarList rows={stats.languages.map(r => ({label: LANGS[r.key] || r.key.toUpperCase(), count: r.count}))} empty="—"/></Panel>
@@ -251,8 +282,8 @@ function Dashboard({onUnread, onOpenMessages, onOpenVisitor}: {onUnread: (n: num
           <ul className="feed">
             {stats.recent.map((e, i) => (
               <li key={`${e.t}-${i}`}>
-                <span className={`feed-type t-${e.type}`}>{e.type === 'view' ? 'Visit' : e.type === 'open' ? 'Opened' : e.type === 'cv' ? 'CV' : e.type === 'contact' ? 'Message' : e.type === 'click' ? 'Click' : e.type}</span>
-                <span className="feed-what">{e.type === 'click' ? e.target : e.type === 'contact' ? `New message · ${e.target || ''}` : pageLabel(e.path || '/')}{e.ref ? <em> from {e.ref}</em> : null}</span>
+                <span className={`feed-type t-${e.type}`}>{e.type === 'view' ? 'Visit' : e.type === 'open' ? 'Scrolled' : e.type === 'cv' ? 'CV' : e.type === 'contact' ? 'Message' : e.type === 'click' ? 'Click' : e.type}</span>
+                <span className="feed-what">{e.type === 'click' ? clickLabel(e.target) : e.type === 'contact' ? `New message · ${e.target || ''}` : e.type === 'open' ? `Scrolled to ${pageLabel(e.path || '')}` : pageLabel(e.path || '/')}{e.ref ? <em> from {e.ref}</em> : null}</span>
                 <span className="feed-meta"><button type="button" className="link-btn" onClick={() => onOpenVisitor(e.v)}>{flag(e.country)} {e.city || e.device}</button> · {timeAgo(e.t)}</span>
               </li>
             ))}
@@ -303,7 +334,7 @@ function TrafficChart({series}: {series: StatsResponse['series']}) {
         {series.map((s, i) => (
           <g key={s.date}>
             <rect x={P.l + i * step + step * 0.18} width={step * 0.64} y={y(s.visitors)} height={Math.max(0, H - P.b - y(s.visitors))} rx={2} className="bar-v">
-              <title>{`${s.date}: ${s.visitors} visitors, ${s.views} page views, ${s.opens} windows opened`}</title>
+              <title>{`${s.date}: ${s.visitors} visitors, ${s.views} page views, ${s.opens} sections reached`}</title>
             </rect>
             {(series.length - 1 - i) % every === 0 && <text x={P.l + i * step + step / 2} y={H - 8} textAnchor="middle" className="axis">{s.date.slice(5).replace('-', '/')}</text>}
           </g>
@@ -501,7 +532,7 @@ function Visitors() {
                     <span className="inbox-from">{flag(v.country)} {v.city || v.countryName || (v.first < GEO_SINCE ? 'Location not recorded' : 'Unknown location')}{Date.now() - v.last < 5 * 60e3 ? <i className="vis-dot" title="Online now"/> : null}</span>
                     <span className="inbox-date">{timeAgo(v.last)}</span>
                     <span className="inbox-topic">{deviceLine(v)} · {browserLine(v)}</span>
-                    <span className="inbox-snippet">{plural(v.visits, 'visit')} · {plural(v.views, 'page')} · {plural(v.opens, 'window')} · {duration(v.activeMs)}{v.ref ? ` · from ${v.ref}` : ''}{v.cv ? ' · CV ✓' : ''}{v.messages ? ' · wrote ✉' : ''}</span>
+                    <span className="inbox-snippet">{plural(v.visits, 'visit')} · {plural(v.views, 'page')} · {plural(v.opens, 'section')} · {duration(v.activeMs)}{v.ref ? ` · from ${v.ref}` : ''}{v.cv ? ' · CV ✓' : ''}{v.messages ? ' · wrote ✉' : ''}</span>
                   </button>
                 </li>
               ))}
@@ -516,7 +547,7 @@ function Visitors() {
   );
 }
 
-const EVENT_LABEL: Record<string, string> = {view: 'Visit', open: 'Opened', click: 'Click', cv: 'CV', contact: 'Message', game: 'Game'};
+const EVENT_LABEL: Record<string, string> = {view: 'Visit', open: 'Scrolled', click: 'Click', cv: 'CV', contact: 'Message', game: 'Game'};
 
 function VisitorDetail({id, onClose}: {id: string; onClose: () => void}) {
   const [data, setData] = useState<{visitor: VisitorSummary; sessions: VisitorSession[]} | null>(null);
@@ -546,7 +577,7 @@ function VisitorDetail({id, onClose}: {id: string; onClose: () => void}) {
       <div className="vis-kpis">
         <div><b>{v.visits}</b><span>{v.visits === 1 ? 'visit' : 'visits'}</span></div>
         <div><b>{v.views}</b><span>{v.views === 1 ? 'page' : 'pages'}</span></div>
-        <div><b>{v.opens}</b><span>{v.opens === 1 ? 'window' : 'windows'}</span></div>
+        <div><b>{v.opens}</b><span>{v.opens === 1 ? 'section' : 'sections'}</span></div>
         <div><b>{duration(v.activeMs)}</b><span>time on site</span></div>
       </div>
       <dl className="vis-dl">
@@ -571,7 +602,7 @@ function VisitorDetail({id, onClose}: {id: string; onClose: () => void}) {
             {s.events.map((e, i) => (
               <li key={`${e.t}-${i}`}>
                 <span className={`feed-type t-${e.type}`}>{EVENT_LABEL[e.type] || e.type}</span>
-                <span className="feed-what">{e.type === 'click' ? e.target : e.type === 'contact' ? `Sent a message · ${e.target || ''}` : pageLabel(e.path || '/')}</span>
+                <span className="feed-what">{e.type === 'click' ? clickLabel(e.target) : e.type === 'contact' ? `Sent a message · ${e.target || ''}` : e.type === 'open' ? `Scrolled to ${pageLabel(e.path || '')}` : pageLabel(e.path || '/')}</span>
                 <span className="feed-meta">{new Date(e.t).toLocaleTimeString('en-GB', {hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: 'Asia/Tashkent'})}</span>
               </li>
             ))}

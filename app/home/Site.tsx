@@ -511,6 +511,20 @@ function Ask({lang}: {lang: Lang}) {
 
 export default function Site({lang}: {lang: Lang}) {
   useEffect(() => { track('view', {path: lang === 'en' ? '/' : '/uz', ref: document.referrer || undefined}); }, [lang]);
+  // How far people get: each section is recorded once per visit to the page when it comes into view.
+  useEffect(() => {
+    const seen = new Set<string>();
+    const io = new IntersectionObserver(entries => {
+      for (const e of entries) {
+        const id = (e.target as HTMLElement).id;
+        if (!e.isIntersecting || seen.has(id)) continue;
+        seen.add(id); io.unobserve(e.target);
+        track('open', {path: `section:${id}`});
+      }
+    }, {rootMargin: '0px 0px -40% 0px'});
+    for (const id of ['about', 'work', 'everything', 'moments', 'ask']) { const el = document.getElementById(id); if (el) io.observe(el); }
+    return () => io.disconnect();
+  }, []);
   return (
     <div className="ns" lang={lang}>
       <a href="#work" className="ns-skip">{lang === 'en' ? 'Skip to the work' : 'Loyihalarga o‘tish'}</a>
