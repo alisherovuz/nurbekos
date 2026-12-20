@@ -8,11 +8,10 @@ web
 
 ## Users
 
-One site, four audiences, all weighted equally (confirmed):
+One site, three audiences, all weighted equally (confirmed):
 
 - **Accelerator reviewers** (YC, Entrepreneur First / The Bridge, a16z speedrun, Iterative, Founders Inc). They open the link from an application form and decide in a couple of minutes whether Nurbek is a builder worth backing.
 - **University and scholarship committees.** They look for impact, leadership and character behind the numbers.
-- **Conference organizers.** They need a speaker bio, headshots and talk topics they can copy.
 - **Hackathon organizers and judges.** They want proof he ships fast and wins.
 
 Secondary: local partners, schools and his Telegram audience (2.8K subscribers), who read Uzbek.
@@ -31,7 +30,7 @@ Two things together (confirmed), which a neighbouring profile could not truthful
 ## Operating Context
 
 - Opened from application forms, emails, LinkedIn and Telegram, often on a phone.
-- Reviewers skim; committees read; organizers copy and paste.
+- Reviewers skim; committees read.
 - The existing site has an admin panel with visitor analytics and a contact inbox that goes to his Telegram. Keep both.
 
 ## Capabilities and Constraints
@@ -42,7 +41,7 @@ Two things together (confirmed), which a neighbouring profile could not truthful
   - **Receipts on every number:** each number links to its proof.
   - **Per-application pages** (`/for/<program>`) whose opens are recorded in the admin panel.
   - **CV generated from the same data as the site**, so numbers never disagree.
-  - **Speaker / press kit:** short and long bio, headshots, talk topics.
+  - Dropped at his request: the speaking section and the press kit (/press redirects home).
 - Old nurbekOS links redirect to sections. Keep `/cv` and `/cv.pdf` working.
 
 ## Brand Commitments
@@ -53,8 +52,8 @@ Two things together (confirmed), which a neighbouring profile could not truthful
 
 ## Evidence on Hand
 
-- Numbers confirmed by Nurbek (latest Telegram/LinkedIn are the truth): EduGrants 300K+ students; Archa 6M+ players, 0 so'm on ads, sold for $10K after 10 days; Empira 30 paying teachers, Startup Garage, 1st in the EdTech track of the National AI Hackathon; MentorGo 3,000+ users, 57 mentors, 200+ sessions a month, $1M+ in scholarships won by users, 1st of 25 at IT Park Startup Day; President Tech Award 2026, 3rd place, $50K; 100M UZS grant (Specialized Schools Agency); Mirzo Ulug'bek Vorislari republic winner (top 35 of 48,000+); LaunchX 99% scholarship; NYU Abu Dhabi pre-college; Top 100 Students of Uzbekistan; 10+ hackathon wins; Atlon 500+ participants in 12 cities; Digital Generation 350+ students across 4 camps; Lumora 15 competitions with 1,000+ students; IELTS 7.0.
-- Photos: `public/profile/nurbek-alisherov.jpg`, `public/media/site/*` (stage, talk, mentoring, expo, team, award photos), and the photo archive under `public/media/` (achievements, projects, events).
+- Numbers confirmed by Nurbek (latest Telegram/LinkedIn are the truth): EduGrants 300K+ students; Archa 6M+ players, 0 so'm on ads, sold for $10K after 10 days; Empira 30 paying teachers, Startup Garage, 1st in the EdTech track of the National AI Hackathon; MentorGo 3,000+ users, 57 mentors, 200+ sessions a month, $1M+ in scholarships won by users, 1st of 25 at IT Park Startup Day; President Tech Award 2026, 3rd place, $50K; 100M UZS grant (Specialized Schools Agency); Mirzo Ulug'bek Vorislari republic winner (top 35 of 48,000+); LaunchX 99% scholarship; NYU Abu Dhabi pre-college; Top 100 Students of Uzbekistan; 10+ hackathon wins (2024 – 2026; none in 2023); Atlon 500+ participants in 12 cities; Digital Generation 350+ students across 4 camps; Lumora 15 competitions with 1,000+ students; IELTS 7.0.
+- Photos: `public/profile/nurbek-alisherov.jpg`, `public/media/site/*` (stage, mentoring, expo, team, award photos), and the photo archive under `public/media/` (achievements, projects, events).
 - Logos for each project in `public/media/site/`.
 - Absent, never fabricate: testimonials, press quotes, investor names, revenue beyond what is stated, and his date of birth.
 - Open: which project won the President Tech Award; whether Startup Ambassadors is current or past.
