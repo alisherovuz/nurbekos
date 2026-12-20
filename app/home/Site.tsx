@@ -5,8 +5,8 @@ import {track} from '../desktop/track';
 import {asks, collection, featured, itemArt, moments, person, speakingTopics, story, talks, tr, ui, type Icon, type Item, type Kind, type Lang} from './data';
 
 /* Icons: one authored set, 1.75 stroke. */
-const Arrow = ({d = 'ne'}: {d?: 'ne' | 'down' | 'up' | 'right'}) => {
-  const path = {ne: 'M7 17 17 7M8 7h9v9', down: 'M12 5v14M6 13l6 6 6-6', up: 'M12 19V5M6 11l6-6 6 6', right: 'M5 12h14M13 6l6 6-6 6'}[d];
+const Arrow = ({d = 'ne'}: {d?: 'ne' | 'down' | 'up' | 'right' | 'left'}) => {
+  const path = {ne: 'M7 17 17 7M8 7h9v9', down: 'M12 5v14M6 13l6 6 6-6', up: 'M12 19V5M6 11l6-6 6 6', right: 'M5 12h14M13 6l6 6-6 6', left: 'M19 12H5M11 6l-6 6 6 6'}[d];
   return <svg className="ns-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={path}/></svg>;
 };
 const Camera = () => <svg className="ns-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>;
@@ -154,15 +154,13 @@ function Wire() {
     const el = ref.current;
     const host = el?.parentElement;
     if (!el || !host) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { el.style.setProperty('--w', '1'); el.classList.add('is-on'); host.querySelectorAll('.ns-node').forEach(n => n.classList.add('is-on')); return; }
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { el.style.setProperty('--w', '1'); el.classList.add('is-on'); return; }
     let raf = 0;
     const set = () => {
       raf = 0;
       const r = host.getBoundingClientRect();
       const p = Math.min(1, Math.max(0, (window.innerHeight * 0.72 - r.top) / r.height));
       el.style.setProperty('--w', p.toFixed(4));
-      const tip = window.innerHeight * 0.72;
-      host.querySelectorAll<HTMLElement>('.ns-node').forEach(n => n.classList.toggle('is-on', n.getBoundingClientRect().top < tip));
       const on = p > 0.985;
       el.classList.toggle('is-on', on);
     };
@@ -182,6 +180,53 @@ function Wire() {
   );
 }
 
+/** How it started: one chapter at a time. Next/previous, swipe, arrow keys,
+ *  or tap a point on the little wire below; the wire fills up to where you are. */
+function Story({lang}: {lang: Lang}) {
+  const [i, setI] = useState(0);
+  const x0 = useRef<number | null>(null);
+  const n = story.length;
+  const go = (k: number) => {
+    const next = Math.max(0, Math.min(n - 1, k));
+    if (next !== i) { setI(next); track('click', {path: '/', target: `story:${next + 1}`}); }
+  };
+  const en = lang === 'en';
+  return (
+    <div id="story" className="ns-wrap ns-story" role="region" aria-roledescription="carousel" aria-label={tr(ui.storyTitle, lang)}
+      onKeyDown={e => { if (e.key === 'ArrowRight') go(i + 1); if (e.key === 'ArrowLeft') go(i - 1); }}>
+      <div className="ns-story-top">
+        <h2 className="ns-h3 ns-story-title">{tr(ui.storyTitle, lang)}</h2>
+        <div className="ns-story-btns">
+          <span className="ns-story-count" aria-hidden="true">{i + 1} / {n}</span>
+          <button type="button" onClick={() => go(i - 1)} disabled={i === 0} aria-label={en ? 'Previous' : 'Oldingi'}><Arrow d="left"/></button>
+          <button type="button" onClick={() => go(i + 1)} disabled={i === n - 1} aria-label={en ? 'Next' : 'Keyingi'}><Arrow d="right"/></button>
+        </div>
+      </div>
+      <div className="ns-story-stage"
+        onPointerDown={e => { x0.current = e.clientX; }}
+        onPointerUp={e => { if (x0.current === null) return; const dx = e.clientX - x0.current; x0.current = null; if (Math.abs(dx) > 50) go(dx < 0 ? i + 1 : i - 1); }}>
+        {story.map((c, k) => (
+          <article key={c.label.en} className={`ns-story-card${k === i ? ' is-on' : ''}`} aria-hidden={k !== i} aria-label={`${k + 1} / ${n}`}>
+            <h3 className="ns-ch-h">{tr(c.label, lang)}</h3>
+            <p className="ns-ch-body"><Marked text={tr(c.text, lang)} mark={tr(c.mark, lang)}/></p>
+            {k < n - 1 && <button type="button" className="ns-story-next" tabIndex={k === i ? 0 : -1} onClick={() => go(k + 1)}>{tr(story[k + 1].label, lang)} <Arrow d="right"/></button>}
+          </article>
+        ))}
+      </div>
+      <ol className="ns-story-track" style={{'--f': i / (n - 1)} as React.CSSProperties}>
+        {story.map((c, k) => (
+          <li key={c.label.en}>
+            <button type="button" className={k <= i ? 'is-lit' : ''} aria-current={k === i ? 'step' : undefined} onClick={() => go(k)}>
+              <span className="ns-story-dot" aria-hidden="true"/>
+              <span className="ns-story-lab">{tr(c.label, lang)}</span>
+            </button>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
 function Intro({lang}: {lang: Lang}) {
   return (
     <section id="about" className="ns-paper ns-sec ns-has-wire">
@@ -196,27 +241,7 @@ function Intro({lang}: {lang: Lang}) {
           <figcaption className="ns-hand">{tr(ui.introCaption, lang)}</figcaption>
         </figure>
       </div>
-      <div id="story" className="ns-wrap ns-chapters-wrap">
-        <div className="ns-head">
-          <h2 className="ns-h2">{tr(ui.storyTitle, lang)}</h2>
-          <p className="ns-sub">{tr(ui.storySub, lang)}</p>
-        </div>
-        <ol className="ns-chapters">
-          {story.map((c, i) => (
-            <li key={c.label.en} className={`ns-ch${i % 2 ? ' is-flip' : ''}`}>
-              <span className="ns-node" aria-hidden="true"/>
-              <div className="ns-ch-text">
-                <h3 className="ns-ch-h">{tr(c.label, lang)}</h3>
-                <p className="ns-ch-body"><Marked text={tr(c.text, lang)} mark={tr(c.mark, lang)}/></p>
-              </div>
-              <figure className="ns-ch-fig">
-                <img src={c.img} loading="lazy" alt={(c.painted ? (lang === 'en' ? 'Painting: ' : 'Rasm: ') : '') + tr(c.caption, lang)}/>
-                <figcaption className="ns-hand">{tr(c.caption, lang)}</figcaption>
-              </figure>
-            </li>
-          ))}
-        </ol>
-      </div>
+      <Story lang={lang}/>
     </section>
   );
 }

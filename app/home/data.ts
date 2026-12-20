@@ -81,6 +81,7 @@ export const ui = {
 };
 
 // The origin story, in his words. Shown in the intro when opened.
+// img/caption are kept for later; the story carousel does not show pictures yet.
 export type Chapter = {label: T; mark: T; text: T; img: string; caption: T; painted?: boolean};
 export const story: Chapter[] = [
   {label: t('The missing wire', 'Uzilgan sim'), mark: t('every small thing matters', 'har bir mayda narsa muhim'), img: `${M}/site/story-dvd.webp`, caption: t('Our DVD player. One loose wire.', 'Bizning DVD pleyer. Bitta bo‘shagan sim.'), painted: true, text: t(

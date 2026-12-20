@@ -288,23 +288,42 @@ a.ns-item-name .ns-ico { width: 14px; height: 14px; opacity: .55; }
   .ns-cue .ns-hand { left: 50%; }
 }
 
-/* How it started: chapters threaded on the wire */
-.ns-chapters-wrap { margin-top: clamp(110px, 14vw, 190px); }
-.ns-chapters { display: flex; flex-direction: column; gap: clamp(90px, 12vw, 160px); }
-.ns-ch { --chp: clamp(0px, 3.2vw, 44px); --chh: clamp(2rem, 4vw, 3.1rem); position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(36px, 6vw, 96px); align-items: start; }
-.ns-ch-text { padding-top: var(--chp); }
-.ns-ch.is-flip .ns-ch-text { order: 2; }
-.ns-node { position: absolute; left: calc(clamp(20px, 4vw, 48px) / -2 - 8px); top: calc(var(--chp) + var(--chh) / 2 - 8px); width: 16px; height: 16px; border-radius: 50%; background: var(--paper); border: 2.5px solid var(--wire); transition: background-color .4s var(--ease), transform .4s var(--ease); }
-.ns-node.is-on { background: var(--wire); transform: scale(1.12); }
-.ns-ch-h { font-family: var(--display); font-weight: 700; font-size: var(--chh); line-height: 1; letter-spacing: -0.035em; text-wrap: balance; }
-.ns-ch-body { margin-top: 22px; font-size: clamp(1.06rem, 1.35vw, 1.2rem); line-height: 1.65; color: #2a2c31; max-width: 38em; }
+/* How it started: one chapter at a time, a small wire as the pager */
+.ns-story { margin-top: clamp(72px, 9vw, 120px); }
+.ns-story-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 18px; }
+.ns-story-title { margin: 0; font-size: 1.35rem; }
+.ns-story-btns { display: flex; align-items: center; gap: 10px; }
+.ns-story-count { color: var(--mute); font-size: .92rem; font-variant-numeric: tabular-nums; margin-right: 6px; }
+.ns-story-btns button { width: 46px; height: 46px; border-radius: 50%; border: 1.5px solid var(--ink); display: grid; place-items: center; transition: background-color .2s, color .2s, opacity .2s; }
+@media (hover: hover) { .ns-story-btns button:hover:not(:disabled) { background: var(--ink); color: var(--paper); } }
+.ns-story-btns button:disabled { opacity: .3; cursor: default; }
+.ns-story-btns .ns-ico { width: 18px; height: 18px; }
+.ns-story-stage { display: grid; background: #fff; border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 30px 60px -44px rgba(30, 22, 10, .4); touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.ns-story-card { grid-area: 1 / 1; padding: clamp(26px, 4.4vw, 60px); opacity: 0; visibility: hidden; transform: translateX(18px); transition: opacity .45s var(--ease), transform .55s var(--ease), visibility 0s .45s; }
+.ns-story-card.is-on { opacity: 1; visibility: visible; transform: none; transition: opacity .45s var(--ease), transform .55s var(--ease), visibility 0s; }
+.ns-ch-h { font-family: var(--display); font-weight: 700; font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1; letter-spacing: -0.035em; text-wrap: balance; }
+.ns-ch-body { margin-top: 20px; font-size: clamp(1.06rem, 1.4vw, 1.22rem); line-height: 1.65; color: #2a2c31; max-width: 46em; }
 .ns-mark { background: none; color: var(--ink); font-weight: 600; padding-bottom: 3px;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 8' preserveAspectRatio='none'%3E%3Cpath d='M1 5.5C20 2.5 38 6.5 58 4S96 2 119 4.5' fill='none' stroke='%23d32f27' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E");
   background-repeat: no-repeat; background-size: 100% .45em; background-position: 0 100%; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
-.ns-ch-fig { background: #fff; padding: 12px 12px 16px; transform: rotate(-1.6deg); box-shadow: 0 30px 50px -30px rgba(30, 22, 10, .45), 0 2px 6px rgba(30, 22, 10, .08); justify-self: center; width: min(100%, 520px); }
-.ns-ch.is-flip .ns-ch-fig { transform: rotate(1.4deg); }
-.ns-ch-fig img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-.ns-ch-fig figcaption { margin-top: 10px; padding: 0 4px; }
+.ns-story-next { margin-top: 26px; display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--wire-deep); }
+.ns-story-next:hover { color: var(--ink); }
+.ns-story-track { --f: 0; position: relative; margin-top: 26px; display: grid; grid-template-columns: repeat(4, 1fr); }
+.ns-story-track::before, .ns-story-track::after { content: ''; position: absolute; top: 8px; left: 12.5%; height: 2px; border-radius: 2px; }
+.ns-story-track::before { right: 12.5%; background: var(--line); }
+.ns-story-track::after { width: calc(75% * var(--f)); background: var(--wire); transition: width .6s var(--ease); }
+.ns-story-track button { position: relative; z-index: 1; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px; padding-bottom: 4px; }
+.ns-story-dot { width: 18px; height: 18px; border-radius: 50%; background: var(--paper); border: 2.5px solid #c7bfae; transition: background-color .35s var(--ease), border-color .35s var(--ease), transform .35s var(--ease); }
+.ns-story-track button.is-lit .ns-story-dot { border-color: var(--wire); background: var(--wire); }
+.ns-story-track button[aria-current] .ns-story-dot { transform: scale(1.25); box-shadow: 0 0 0 5px rgba(211, 47, 39, .14); }
+.ns-story-lab { font-size: .9rem; color: var(--mute); text-align: center; line-height: 1.3; padding: 0 4px; transition: color .2s; }
+.ns-story-track button[aria-current] .ns-story-lab { color: var(--ink); font-weight: 600; }
+.ns-story-track button:hover .ns-story-lab { color: var(--ink); }
+@media (prefers-reduced-motion: reduce) { .ns-story-card, .ns-story-card.is-on { transition: none; transform: none; } }
+@media (max-width: 760px) {
+  .ns-story-btns button { width: 42px; height: 42px; }
+  .ns-story-lab { font-size: .78rem; }
+}
 
 /* Tiles: a logo, or a drawn icon */
 .ns-glyph { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
@@ -334,11 +353,6 @@ a.ns-item-name .ns-ico { width: 14px; height: 14px; opacity: .55; }
 .ns-speak-side .ns-btn-wire { margin-top: 28px; }
 
 @media (max-width: 760px) {
-  .ns-ch { grid-template-columns: 1fr; gap: 28px; }
-  .ns-ch.is-flip .ns-ch-text { order: 0; }
-  .ns-ch-fig { width: min(100%, 420px); justify-self: start; }
-  .ns-ch { --chp: 0px; }
-  .ns-node { width: 14px; height: 14px; left: calc(clamp(20px, 4vw, 48px) / -2 - 7px); top: calc(var(--chh) / 2 - 7px); }
   .ns-year-n { position: static; }
   .ns-talks li { grid-template-columns: 104px 1fr; gap: 16px; }
 }
