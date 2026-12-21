@@ -182,6 +182,7 @@ function clickLabel(target = '') {
     case 'ask': return `Tapped a question · #${Number(v) + 1}`;
     case 'nav': return v === 'cv' ? 'CV (menu)' : `Menu · ${v}`;
     case 'program': return 'Program page · sent a message';
+    case 'social': return `Social · ${v[0]?.toUpperCase()}${v.slice(1)}`;
     default: return target;
   }
 }

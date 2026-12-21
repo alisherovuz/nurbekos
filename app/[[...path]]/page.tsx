@@ -56,7 +56,7 @@ export default async function Page({params}: Props) {
     description: bios.short.en,
     address: {'@type': 'PostalAddress', addressLocality: 'Tashkent', addressCountry: 'UZ'},
     alumniOf: {'@type': 'CollegeOrUniversity', name: 'British Management University'},
-    sameAs: [person.linkedin, person.telegram],
+    sameAs: [person.linkedin, person.telegram, person.instagram],
   };
   return (
     <>

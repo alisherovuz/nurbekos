@@ -177,36 +177,76 @@ function Hero({lang}: {lang: Lang}) {
 // The wire from the hero, coming in from the scene, one loop, then down off the screen.
 const CUE_PATH = 'M200 30 C 168 34, 140 26, 118 42 C 100 56, 108 84, 128 78 C 148 72, 140 44, 112 48 C 70 54, 20 78, 20 128 L 20 190';
 
-/** The same wire running down through the intro. It draws itself as you scroll,
- *  and the red light at its end comes on when it reaches the work. */
+/** The wire from the hero runs down the margin of the whole page. It draws itself as you
+ *  scroll, and passes a red light beside each section title; each light comes on as the wire
+ *  reaches it. The last one sits next to "Ask me anything." Reduced motion: drawn and lit. */
+const WIRE_STOPS = ['work', 'everything', 'moments', 'ask'];
+
+function wirePath(stops: number[], end: number) {
+  // An S-bend between each pair of points, always passing through x=20 at a light.
+  let d = 'M20 0', y = 0, k = 0;
+  for (const to of [...stops, end]) {
+    const n = Math.max(1, Math.round((to - y) / 520)), h = (to - y) / n;
+    for (let i = 0; i < n; i++, k++) {
+      const a = k % 2 ? -13 : 13, y0 = y + i * h;
+      d += ` C ${20 + a} ${(y0 + h / 3).toFixed(1)}, ${20 - a} ${(y0 + 2 * h / 3).toFixed(1)}, 20 ${(y0 + h).toFixed(1)}`;
+    }
+    y = to;
+  }
+  return d;
+}
+
 function Wire() {
   const ref = useRef<HTMLDivElement>(null);
+  const [geo, setGeo] = useState<{h: number; stops: number[]} | null>(null);
   useEffect(() => {
-    const el = ref.current;
-    const host = el?.parentElement;
+    const el = ref.current, host = el?.parentElement;
     if (!el || !host) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { el.style.setProperty('--w', '1'); el.classList.add('is-on'); return; }
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let stops: number[] = [], h = 0;
+    const measure = () => {
+      const top = host.getBoundingClientRect().top;
+      stops = WIRE_STOPS.map(id => {
+        const t = document.querySelector<HTMLElement>(`#${id} .ns-h2`);
+        if (!t) return 0;
+        const r = t.getBoundingClientRect();
+        return Math.round(r.top - top + Math.min(r.height / 2, 34));
+      }).filter(Boolean);
+      h = stops[stops.length - 1] || 0;
+      setGeo({h, stops});
+    };
     let raf = 0;
     const set = () => {
       raf = 0;
-      const r = host.getBoundingClientRect();
-      const p = Math.min(1, Math.max(0, (window.innerHeight * 0.72 - r.top) / r.height));
-      el.style.setProperty('--w', p.toFixed(4));
-      const on = p > 0.985;
-      el.classList.toggle('is-on', on);
+      if (!h) return;
+      const drawn = still ? h : Math.min(h, Math.max(0, window.innerHeight * 0.62 - host.getBoundingClientRect().top));
+      el.style.setProperty('--y', `${drawn.toFixed(0)}px`);
+      el.querySelectorAll<HTMLElement>('.ns-led').forEach((led, i) => led.classList.toggle('is-on', drawn >= stops[i] - 2));
     };
     const on = () => { if (!raf) raf = requestAnimationFrame(set); };
-    set();
+    const resize = () => { measure(); on(); };
+    measure();
+    // Fonts, images and the story card change the page height after load: measure again.
+    const ro = new ResizeObserver(resize);
+    ro.observe(host);
     window.addEventListener('scroll', on, {passive: true});
-    window.addEventListener('resize', on);
-    return () => { window.removeEventListener('scroll', on); window.removeEventListener('resize', on); cancelAnimationFrame(raf); };
+    window.addEventListener('resize', resize);
+    return () => { ro.disconnect(); window.removeEventListener('scroll', on); window.removeEventListener('resize', resize); cancelAnimationFrame(raf); };
   }, []);
+  useEffect(() => {
+    // Lights are rendered after measuring: re-run the draw once they exist.
+    window.dispatchEvent(new Event('scroll'));
+  }, [geo]);
   return (
-    <div ref={ref} className="ns-wire-run" aria-hidden="true">
-      <svg viewBox="0 0 40 1000" preserveAspectRatio="none">
-        <path d="M20 0 C 34 140, 6 260, 20 400 S 34 660, 20 800 S 8 940, 20 1000" pathLength={1}/>
-      </svg>
-      <span className="ns-led"/>
+    <div ref={ref} className="ns-wire-run" aria-hidden="true" style={geo ? {height: geo.h} : undefined}>
+      {geo && geo.h > 0 && (
+        <>
+          <svg viewBox={`0 0 40 ${geo.h}`} width="40" height={geo.h}>
+            <path d={wirePath(geo.stops.slice(0, -1), geo.h)}/>
+          </svg>
+          {geo.stops.map(y => <span key={y} className="ns-led" style={{top: y}}/>)}
+        </>
+      )}
     </div>
   );
 }
@@ -260,8 +300,7 @@ function Story({lang}: {lang: Lang}) {
 
 function Intro({lang}: {lang: Lang}) {
   return (
-    <section id="about" className="ns-paper ns-sec ns-has-wire">
-      <Wire/>
+    <section id="about" className="ns-paper ns-sec">
       <div className="ns-wrap ns-intro">
         <div className="ns-intro-text">
           <h2 className="ns-h2">{tr(ui.introTitle, lang)}</h2>
@@ -433,6 +472,23 @@ function Moments({lang}: {lang: Lang}) {
   );
 }
 
+const SOCIAL = [
+  {id: 'telegram', name: 'Telegram', handle: person.telegramHandle, href: person.telegram, line: ui.socialTelegram},
+  {id: 'linkedin', name: 'LinkedIn', handle: 'uzalisherov', href: person.linkedin, line: ui.socialLinkedin},
+  {id: 'instagram', name: 'Instagram', handle: person.instagramHandle, href: person.instagram, line: ui.socialInstagram},
+] as const;
+
+/** Simplified brand marks, drawn in one stroke weight to match the rest of the icons. */
+function SocialIcon({id}: {id: 'telegram' | 'linkedin' | 'instagram'}) {
+  return (
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {id === 'telegram' && <><path d="M21 4.5 2.8 11.4c-.9.4-.9 1.1.1 1.4l4.6 1.4 1.8 5.4c.2.6.9.8 1.4.4l2.6-2.2 4.7 3.5c.7.5 1.5.2 1.7-.7L22.6 5.8c.2-1-.6-1.7-1.6-1.3z"/><path d="m7.6 14.2 9.6-6.3-7.3 7.2"/></>}
+      {id === 'linkedin' && <><rect x="3" y="3" width="18" height="18" rx="3.5"/><path d="M7.5 10.5v6M7.5 7.4v.1M11.5 16.5v-6M11.5 13.2c0-1.6 1.1-2.7 2.5-2.7s2.5 1 2.5 2.7v3.3"/></>}
+      {id === 'instagram' && <><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><path d="M17.3 6.8v.1"/></>}
+    </svg>
+  );
+}
+
 function Ask({lang}: {lang: Lang}) {
   const [q, setQ] = useState<number | null>(null);
   const [state, setState] = useState<'idle' | 'sending' | 'sent'>('idle');
@@ -495,14 +551,29 @@ function Ask({lang}: {lang: Lang}) {
           )}
           <p className="ns-direct">
             <span>{tr(ui.orWrite, lang)}</span>
-            <a href={person.telegram} target="_blank" rel="noopener">Telegram {person.telegramHandle}</a>
-            <a href={person.linkedin} target="_blank" rel="noopener">LinkedIn</a>
             <a href={`mailto:${person.email}`}>{person.email}</a>
           </p>
         </div>
       </div>
+      <div className="ns-wrap ns-social">
+        <h3 className="ns-h3">{tr(ui.follow, lang)}</h3>
+        <ul>
+          {SOCIAL.map(x => (
+            <li key={x.id}>
+              <a href={x.href} target="_blank" rel="noopener" onClick={() => track('click', {path: '/', target: `social:${x.id}`})}>
+                <span className="ns-social-ic"><SocialIcon id={x.id}/></span>
+                <span className="ns-social-txt"><b>{x.name}</b><span>{x.handle}</span><em>{tr(x.line, lang)}</em></span>
+                <Arrow/>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
       <footer className="ns-wrap ns-foot">
         <span>© 2026 Nurbek Alisherov · {tr(ui.footer, lang)}</span>
+        <span className="ns-foot-social">
+          {SOCIAL.map(x => <a key={x.id} href={x.href} target="_blank" rel="noopener" aria-label={x.name} onClick={() => track('click', {path: '/', target: `social:${x.id}`})}><SocialIcon id={x.id}/></a>)}
+        </span>
         <a href="#top">{tr(ui.backTop, lang)} <Arrow d="up"/></a>
       </footer>
     </section>
@@ -530,7 +601,8 @@ export default function Site({lang}: {lang: Lang}) {
       <a href="#work" className="ns-skip">{lang === 'en' ? 'Skip to the work' : 'Loyihalarga o‘tish'}</a>
       <Nav lang={lang}/>
       <Hero lang={lang}/>
-      <main>
+      <main className="ns-has-wire">
+        <Wire/>
         <Intro lang={lang}/>
         <Work lang={lang}/>
         <Everything lang={lang}/>
